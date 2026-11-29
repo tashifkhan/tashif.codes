@@ -1,0 +1,6 @@
+* Swipe left or right on the day timeline to move one day at a time.
+* Add Week, Next up, Progress, Focus, and Quick add widgets on Android and iOS.
+* Calendar opens near the current time or the first scheduled item on the selected day.
+* Android widgets use your wallpaper colours and adapt when resized.
+* Tasks opens with your last sync while CalDAV refreshes on Android and iOS.
+* On Android, the pull-to-refresh indicator follows the drag and shows when to release.

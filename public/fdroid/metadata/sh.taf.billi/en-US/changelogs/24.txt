@@ -1,0 +1,4 @@
+* Eight widgets instead of two: Balance, Spending, Budgets, Where it went, Debts, Recent, Credit cards and Quick add.
+* Every widget resizes in both directions, from one or two cells up to 4x4, and shows more as it grows.
+* Spending draws this month's running total over last month's and says how far ahead or behind you are.
+* The widget picker shows a real preview of each widget, drawn from made-up numbers so your balances never appear there.
