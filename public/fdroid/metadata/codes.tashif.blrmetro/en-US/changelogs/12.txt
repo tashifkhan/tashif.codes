@@ -1,0 +1,6 @@
+* Directions to a station open the right place.
+* Every station on the network map sits where it really is.
+* The near-me button on the map finds your closest station in the Android and iOS apps too.
+* blr-metro.tashif.codes/api has an overview page that links the web app, the Android app and the docs.
+* blr-metro.vercel.app now redirects to blr-metro.tashif.codes.
+* NammaMetro-v1.2.0.apk

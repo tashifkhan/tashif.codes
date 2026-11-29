@@ -1,5 +1,6 @@
 import downloadsData from '../data/downloads.json';
 import type { DownloadProject } from "@/types";
+import { findFdroidAppBySource, REPO_URL } from "./fdroid";
 
 
 export function getDownloadUrl(projectTitle: string): string | null {
@@ -9,7 +10,11 @@ export function getDownloadUrl(projectTitle: string): string | null {
     (p: DownloadProject) => p.title.toLowerCase() === normalizedTitle
   );
   
-  return project ? project.download_url : null;
+  if (!project) return null;
+
+  const source = project.download_url.replace(/\/releases\/latest$/, "");
+  const apkUrl = findFdroidAppBySource(source)?.latest?.apkUrl;
+  return apkUrl ? new URL(apkUrl, REPO_URL).href : project.download_url;
 }
 
 export function getAllDownloadProjects(): DownloadProject[] {

@@ -5,6 +5,7 @@
 export interface ReleaseAsset {
     name: string;
     download_url: string;
+    digest?: string | null;
     size: number;
     download_count: number;
     content_type: string | null;

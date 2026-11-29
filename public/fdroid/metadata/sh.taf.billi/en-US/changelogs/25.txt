@@ -1,0 +1,1 @@
+* Debts now uses a stacked-coins icon in the app and on the Android home screen widget.

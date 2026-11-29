@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
+import type { ReleaseAsset } from "@/types";
 import { allProjects } from "../data/projects";
 import { slugify } from "./slugify";
 
@@ -288,6 +289,30 @@ function loadRepo(): FdroidRepo {
 }
 
 export const fdroidRepo: FdroidRepo = loadRepo();
+
+export function findFdroidAppBySource(source: string): FdroidApp | undefined {
+	const normalizedSource = source.replace(/\/$/, "").toLowerCase();
+	return fdroidRepo.apps.find(
+		(app) => app.links.sourceCode?.replace(/\/$/, "").toLowerCase() === normalizedSource,
+	);
+}
+
+export function fdroidReleaseApkUrl(
+	app: FdroidApp | undefined,
+	tag: string,
+	asset: ReleaseAsset,
+): string | undefined {
+	if (!app || !asset.name.toLowerCase().endsWith(".apk")) return undefined;
+
+	const versionName = tag.replace(/^v/i, "");
+	const matching = app.versions.filter(
+		(version) =>
+			version.name === versionName &&
+			version.sizeBytes === asset.size &&
+			(!asset.digest || asset.digest === `sha256:${version.sha256}`),
+	);
+	return matching.length === 1 ? matching[0].apkUrl : undefined;
+}
 
 export function formatBytes(bytes: number): string {
 	if (bytes < 1024) return `${bytes} B`;

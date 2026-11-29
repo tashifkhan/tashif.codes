@@ -452,6 +452,7 @@ async function fetchGithubReleases(project: Project): Promise<RepoRelease[] | nu
 			assets: (r.assets ?? []).map((a: any) => ({
 				name: a.name,
 				download_url: a.browser_download_url,
+				digest: a.digest ?? null,
 				size: a.size,
 				download_count: a.download_count,
 				content_type: a.content_type ?? null,

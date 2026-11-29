@@ -1,0 +1,5 @@
+* The near-me button on the map finds your closest station in the Android and iOS apps too.
+* ncr-metro.tashif.codes/api and the Swagger docs at /api/docs link the web app and the Android app.
+* Opening dmrc-rest-api.vercel.app in a browser now takes you to ncr-metro.tashif.codes.
+* Most Android phones, 16 MB.
+* Older 32-bit ARM phones, 15 MB.

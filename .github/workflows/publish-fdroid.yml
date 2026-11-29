@@ -1,6 +1,6 @@
 name: Publish F-Droid Repo
 
-# Imports a release APK into the static F-Droid binary repository under
+# Imports release APKs into the static F-Droid binary repository under
 # public/fdroid, regenerates the signed index, uploads APKs to the
 # tashif-codes-fdroid R2 bucket, and commits only the index and metadata.
 # A Cloudflare Worker serves the APKs at https://tashif.codes/fdroid/repo/<apk>
@@ -39,6 +39,10 @@ on:
         description: 'APK asset pattern (e.g. *.apk or Billi-v*.apk)'
         required: false
         default: '*.apk'
+        type: string
+      releases:
+        description: 'Optional JSON array of releases, each with source_repository, release_tag and apk_pattern'
+        required: false
         type: string
       metadata_only:
         description: 'Skip the APK import and only re-sign the index, to publish listing edits'
@@ -83,28 +87,14 @@ jobs:
           fetch-depth: 0
 
       - name: Resolve inputs
+        env:
+          METADATA_ONLY: ${{ inputs.metadata_only || false }}
+          RELEASES: ${{ inputs.releases }}
+          SOURCE_REPOSITORY: ${{ github.event.client_payload.source_repository || inputs.source_repository }}
+          RELEASE_TAG: ${{ github.event.client_payload.release_tag || inputs.release_tag }}
+          APK_PATTERN: ${{ github.event.client_payload.apk_pattern || inputs.apk_pattern || '*.apk' }}
         run: |
           set -euo pipefail
-          METADATA_ONLY='${{ inputs.metadata_only || false }}'
-          if [[ "${{ github.event_name }}" == "repository_dispatch" ]]; then
-            SOURCE_REPOSITORY='${{ github.event.client_payload.source_repository }}'
-            RELEASE_TAG='${{ github.event.client_payload.release_tag }}'
-            APK_PATTERN='${{ github.event.client_payload.apk_pattern }}'
-            APK_PATTERN="${APK_PATTERN:-*.apk}"
-          else
-            SOURCE_REPOSITORY='${{ inputs.source_repository }}'
-            RELEASE_TAG='${{ inputs.release_tag }}'
-            APK_PATTERN='${{ inputs.apk_pattern }}'
-          fi
-
-          if [[ "$METADATA_ONLY" != "true" ]]; then
-            for var in SOURCE_REPOSITORY RELEASE_TAG APK_PATTERN; do
-              if [[ -z "${!var:-}" ]]; then
-                echo "::error::Missing required input: $var"
-                exit 1
-              fi
-            done
-          fi
           for var in FDROID_KEYSTORE_BASE64 FDROID_KEYSTORE_PASS FDROID_KEY_ALIAS FDROID_KEY_PASS CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
             if [[ -z "${!var:-}" ]]; then
               echo "::error::Missing required secret: $var"
@@ -112,19 +102,30 @@ jobs:
             fi
           done
 
-          {
-            echo "SOURCE_REPOSITORY=$SOURCE_REPOSITORY"
-            echo "RELEASE_TAG=$RELEASE_TAG"
-            echo "APK_PATTERN=$APK_PATTERN"
-            echo "METADATA_ONLY=$METADATA_ONLY"
-          } >> "$GITHUB_ENV"
-
+          echo "METADATA_ONLY=$METADATA_ONLY" >> "$GITHUB_ENV"
           if [[ "$METADATA_ONLY" == "true" ]]; then
             echo "COMMIT_MESSAGE=chore: refresh F-Droid listings" >> "$GITHUB_ENV"
-            echo "Metadata only: re-signing the index from the committed repo"
+            exit 0
+          fi
+
+          if [[ -z "$RELEASES" ]]; then
+            RELEASES="$(jq -nc --arg repo "$SOURCE_REPOSITORY" --arg tag "$RELEASE_TAG" --arg pattern "$APK_PATTERN" \
+              '[{source_repository:$repo, release_tag:$tag, apk_pattern:$pattern}]')"
+          fi
+          jq -er '
+            if type == "array" and length > 0 and all(.[];
+              (.source_repository | test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"))
+              and (.release_tag | test("^[A-Za-z0-9][A-Za-z0-9_./+-]*$"))
+              and (.apk_pattern | test("^[A-Za-z0-9*?_.+-]+[.]apk$"))
+            ) then .[] | [.source_repository, .release_tag, .apk_pattern] | @tsv
+            else error("Expected release entries with a repository, tag and APK pattern") end
+          ' <<< "$RELEASES" > "$RUNNER_TEMP/fdroid-releases.tsv"
+
+          if [[ "$(wc -l < "$RUNNER_TEMP/fdroid-releases.tsv")" -eq 1 ]]; then
+            IFS=$'\t' read -r repo tag pattern < "$RUNNER_TEMP/fdroid-releases.tsv"
+            echo "COMMIT_MESSAGE=chore: publish F-Droid $tag from $repo" >> "$GITHUB_ENV"
           else
-            echo "COMMIT_MESSAGE=chore: publish F-Droid $RELEASE_TAG from $SOURCE_REPOSITORY" >> "$GITHUB_ENV"
-            echo "Source: $SOURCE_REPOSITORY @ $RELEASE_TAG (pattern: $APK_PATTERN)"
+            echo "COMMIT_MESSAGE=chore: publish F-Droid releases" >> "$GITHUB_ENV"
           fi
 
       - name: Install fdroidserver
@@ -164,85 +165,50 @@ jobs:
           set -euo pipefail
           python3 .github/scripts/fdroid-r2-sync.py download
 
-      - name: Download APK from GitHub Release
-        id: download
+      - name: Import APKs and changelogs from GitHub Releases
         if: env.METADATA_ONLY != 'true'
         run: |
           set -euo pipefail
-          mkdir -p fdroid-input public/fdroid/repo public/fdroid/metadata public/fdroid/srclibs
+          mkdir -p public/fdroid/{repo,metadata,srclibs}
+          find public/fdroid/repo -type f -size 0 -print -delete
+          find public/fdroid/repo -name '.gitkeep' -print -delete
 
-          echo "Downloading from ${SOURCE_REPOSITORY} release ${RELEASE_TAG}"
-          # Retry: the releasing workflow may dispatch us before assets are fully available
-          DOWNLOAD_OK=0
-          for attempt in 1 2 3 4 5 6; do
-            rm -rf fdroid-input
-            mkdir -p fdroid-input
-            if gh release download "$RELEASE_TAG" \
-              --repo "$SOURCE_REPOSITORY" \
-              --pattern "$APK_PATTERN" \
-              --dir fdroid-input
-            then
-              DOWNLOAD_OK=1
-              break
+          printf '## Imported GitHub releases\n\n' >> "$GITHUB_STEP_SUMMARY"
+          : > "$RUNNER_TEMP/fdroid-imports.sha256"
+          while IFS=$'\t' read -r repo tag pattern; do
+            input="$(mktemp -d "$RUNNER_TEMP/fdroid-input.XXXXXX")"
+            echo "Downloading $repo @ $tag ($pattern)"
+            for attempt in 1 2 3 4 5 6; do
+              if gh release download "$tag" --repo "$repo" --pattern "$pattern" --dir "$input" --clobber; then
+                break
+              fi
+              if [[ "$attempt" -eq 6 ]]; then
+                echo "::error::Failed to download APKs from $repo@$tag"
+                exit 1
+              fi
+              sleep 15
+            done
+
+            shopt -s nullglob
+            apks=("$input"/*.apk)
+            if [[ "${#apks[@]}" -eq 0 ]]; then
+              echo "::error::No APKs matched $pattern in $repo@$tag"
+              exit 1
             fi
-            echo "Download attempt $attempt failed; retrying in 15s..."
-            sleep 15
-          done
-          if [[ "$DOWNLOAD_OK" -ne 1 ]]; then
-            echo "::error::Failed to download APK from ${SOURCE_REPOSITORY}@${RELEASE_TAG} after retries"
-            exit 1
-          fi
-
-          mapfile -t APKS < <(find fdroid-input -maxdepth 1 -type f -name '*.apk' | sort)
-          if [[ ${#APKS[@]} -eq 0 ]]; then
-            echo "::error::No APK matched pattern '$APK_PATTERN' in ${SOURCE_REPOSITORY}@${RELEASE_TAG}"
-            ls -la fdroid-input || true
-            exit 1
-          fi
-
-          echo "Downloaded ${#APKS[@]} APK(s):"
-          printf '  - %s\n' "${APKS[@]}"
-
-          # Drop any sidecar checksums that may have matched a broad pattern
-          rm -f fdroid-input/*.sha256 fdroid-input/*.asc fdroid-input/*.sig || true
-
-          # fdroidserver rejects zero-size files (e.g. a placeholder .gitkeep)
-          find public/fdroid/repo -type f -size 0 -print -delete || true
-          find public/fdroid/repo -name '.gitkeep' -print -delete || true
-
-          # Copy into the binary repo. Keep prior versions in repo/.
-          # archive_older is 0, so fdroidserver will not move APKs into archive/.
-          for apk in "${APKS[@]}"; do
-            base="$(basename "$apk")"
-            # Skip checksum-only faux matches
-            [[ "$base" == *.apk ]] || continue
-            cp -f "$apk" "public/fdroid/repo/$base"
-            echo "Staged public/fdroid/repo/$base"
-          done
-
-          FIRST="$(basename "${APKS[0]}")"
-          echo "apk_name=$FIRST" >> "$GITHUB_OUTPUT"
-          echo "apk_count=${#APKS[@]}" >> "$GITHUB_OUTPUT"
-
-      - name: Extract app icons from APKs
-        if: env.METADATA_ONLY != 'true'
-        run: |
-          set -euo pipefail
-          python .github/scripts/extract-apk-icons.py fdroid-input || true
-
-      # F-Droid shows changelogs/<versionCode>.txt as "What's new". Build it
-      # from the release notes, unless someone already wrote one by hand.
-      - name: Write What's new from the release notes
-        if: env.METADATA_ONLY != 'true'
-        run: |
-          set -uo pipefail
-          gh release view "$RELEASE_TAG" --repo "$SOURCE_REPOSITORY" \
-            --json body --jq .body > release-notes.md || exit 0
-          for apk in fdroid-input/*.apk; do
-            python .github/scripts/write-fdroid-changelog.py \
-              --apk "$apk" --body release-notes.md || true
-          done
-          rm -f release-notes.md
+            for apk in "${apks[@]}"; do
+              staged="public/fdroid/repo/${input##*/}-${apk##*/}"
+              cp "$apk" "$staged"
+              sha256sum "$staged" >> "$RUNNER_TEMP/fdroid-imports.sha256"
+            done
+            python .github/scripts/extract-apk-icons.py "$input" || true
+            if gh release view "$tag" --repo "$repo" --json body --jq .body > "$input/notes.md"; then
+              for apk in "${apks[@]}"; do
+                python .github/scripts/write-fdroid-changelog.py --apk "$apk" --body "$input/notes.md" || true
+              done
+            fi
+            printf -- '- `%s@%s`: %s APK(s)\n' "$repo" "$tag" "${#apks[@]}" >> "$GITHUB_STEP_SUMMARY"
+            rm -rf "$input"
+          done < "$RUNNER_TEMP/fdroid-releases.tsv"
 
       - name: Generate signed F-Droid index
         working-directory: public/fdroid
@@ -316,7 +282,7 @@ jobs:
             exit 1
           fi
           python3 - <<'PY'
-          import json, pathlib, sys
+          import json, os, pathlib
           index = json.loads(pathlib.Path("public/fdroid/repo/index-v1.json").read_text())
           apps = index.get("apps") or []
           packages = index.get("packages") or {}
@@ -326,7 +292,20 @@ jobs:
               vers = packages.get(pkg) or []
               print(f"  - {pkg}: {len(vers)} version(s), suggested={app.get('suggestedVersionCode')}")
           if not apps:
-              print("WARNING: index has zero apps", file=sys.stderr)
+              raise SystemExit("F-Droid index has no apps")
+
+          imports = pathlib.Path(os.environ["RUNNER_TEMP"], "fdroid-imports.sha256")
+          if imports.exists():
+              indexed_hashes = {
+                  version["hash"]
+                  for versions in packages.values()
+                  for version in versions
+                  if version.get("hashType") == "sha256"
+              }
+              for line in imports.read_text().splitlines():
+                  digest, filename = line.split(maxsplit=1)
+                  if digest not in indexed_hashes:
+                      raise SystemExit(f"Imported APK is missing from the index: {filename}")
           PY
 
       - name: Upload APKs to R2
@@ -353,9 +332,6 @@ jobs:
             echo ""
             if [[ "$METADATA_ONLY" == "true" ]]; then
               echo "- Listings refreshed, no APK imported"
-            else
-              echo "- Source: \`${SOURCE_REPOSITORY}@${RELEASE_TAG}\`"
-              echo "- APKs imported: ${{ steps.download.outputs.apk_count }} (\`${{ steps.download.outputs.apk_name }}\`)"
             fi
             echo "- Repo URL: ${REPO_URL}"
             echo "- APKs uploaded to R2 bucket \`${FDROID_R2_BUCKET}\`"

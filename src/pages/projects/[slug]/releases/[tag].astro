@@ -13,6 +13,7 @@ import {
 	releaseSlug,
 	releaseSummary,
 } from "@/lib/releases";
+import { fdroidReleaseApkUrl, findFdroidAppBySource } from "@/lib/fdroid";
 import type { Project, RepoRelease } from "@/types";
 
 export function getStaticPaths() {
@@ -27,6 +28,7 @@ export function getStaticPaths() {
 const { project, index } = Astro.props as { project: Project; index: number };
 const releases: RepoRelease[] = project.releases ?? [];
 const release = releases[index];
+const fdroidApp = findFdroidAppBySource(project.github_link);
 const newer = releases[index - 1];
 const older = releases[index + 1];
 const isLatest = index === 0 && !release.draft && !release.prerelease;
@@ -254,27 +256,30 @@ const mixParts = [
 							</span>
 						</h2>
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-							{release.assets.map((asset) => (
-								<a
-									href={asset.download_url}
-									target="_blank"
-									rel="noopener noreferrer"
-									data-haptic-external
-									class="group/asset flex items-center gap-3 px-3 py-2.5 rounded-xl border border-border/50 bg-background/40 hover:border-primary/30 hover:bg-primary/5 transition-colors duration-200"
-								>
-									<span class="h-8 w-8 rounded-lg bg-muted/70 flex items-center justify-center shrink-0 group-hover/asset:bg-primary/10 transition-colors">
-										<Download className="w-3.5 h-3.5 text-muted-foreground group-hover/asset:text-primary transition-colors" />
-									</span>
-									<span class="flex-1 min-w-0">
-										<span class="block font-mono text-[13px] font-medium text-foreground truncate group-hover/asset:text-primary transition-colors">
-											{asset.name}
+							{release.assets.map((asset) => {
+								const apkUrl = fdroidReleaseApkUrl(fdroidApp, release.tag_name, asset);
+								return (
+									<a
+										href={apkUrl ?? asset.download_url}
+										target="_blank"
+										rel="noopener noreferrer"
+										data-haptic-external
+										class="group/asset flex items-center gap-3 px-3 py-2.5 rounded-xl border border-border/50 bg-background/40 hover:border-primary/30 hover:bg-primary/5 transition-colors duration-200"
+									>
+										<span class="h-8 w-8 rounded-lg bg-muted/70 flex items-center justify-center shrink-0 group-hover/asset:bg-primary/10 transition-colors">
+											<Download className="w-3.5 h-3.5 text-muted-foreground group-hover/asset:text-primary transition-colors" />
 										</span>
-										<span class="block text-[11px] text-muted-foreground mt-0.5">
-											{formatBytes(asset.size)} · {asset.download_count.toLocaleString()} downloads
+										<span class="flex-1 min-w-0">
+											<span class="block font-mono text-[13px] font-medium text-foreground truncate group-hover/asset:text-primary transition-colors">
+												{asset.name}
+											</span>
+											<span class="block text-[11px] text-muted-foreground mt-0.5">
+												{formatBytes(asset.size)} · {asset.download_count.toLocaleString()} {apkUrl ? "GitHub downloads" : "downloads"}
+											</span>
 										</span>
-									</span>
-								</a>
-							))}
+									</a>
+								);
+							})}
 						</div>
 					</section>
 				)}

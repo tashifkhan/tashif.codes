@@ -41,7 +41,9 @@ Install / instructions page: `https://tashif.codes/fdroid`
 The repo keeps recent versions in `repo/` only (`archive_older: 0`). There is no
 `/fdroid/archive` tree, so versions older than those kept in `repo/` are not served.
 
-Use the manual import examples below. Billi's first import needs the published 2.0.0 APK.
+Use the manual import examples below. To publish several releases in one index
+update, pass a JSON array as the `releases` workflow input. Each object takes
+the same `source_repository`, `release_tag` and `apk_pattern` fields.
 
 ```bash
 # Billi
