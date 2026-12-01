@@ -1,0 +1,3 @@
+Production Android APKs built with EAS for arm64-v8a and armeabi-v7a.
+
+* On Android, swipe back from the app's main screen to preview the home screen before you leave.

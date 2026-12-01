@@ -1,0 +1,3 @@
+* On Android, a back swipe previews leaving the current screen.
+* Connect Tasks.org Cloud with a generated app password, or share lists with OpenTasks by connecting Patchwork to the same CalDAV server you use in DAVx⁵.
+* The CalDAV service picker fills in known server addresses, including Fastmail, mailbox.org, and Posteo.

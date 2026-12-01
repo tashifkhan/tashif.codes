@@ -1,0 +1,1 @@
+* On Android, swipe back from the app's main screen to preview the home screen before you leave.

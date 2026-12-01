@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795925886000,
+    "timestamp": 1796098206000,
     "version": 20002,
     "name": "Tashif Codes",
     "icon": "icon.png",
@@ -20,7 +20,7 @@
         "Offline"
       ],
       "changelog": "https://github.com/tashifkhan/Billi/releases",
-      "suggestedVersionCode": "25",
+      "suggestedVersionCode": "26",
       "description": "Billi is a budgeting and expense manager. It keeps your ledger on your phone and works without an account.\n\nBilli was called Paisa. Android installs Billi alongside Paisa because it uses a new package, sh.taf.billi. Make a backup in Paisa and choose I have a backup on Billi's first screen. Billi restores .paisa files and lists Paisa's Google Drive and Nextcloud backups. New backups use .billi files.\n\nAdd transactions\n\n* Turn alerts from about 140 Indian banks into transactions on your phone. Billi keeps the original SMS with each imported transaction.\n* Type or say what you spent, or attach a receipt. Review the drafts before you save.\n* Import PDF, CSV and image statements. Billi filters out duplicates across files.\n* Add a transaction by hand. Long-press the launcher icon for Add transaction, Add with AI, Budgets and Spending.\n\nReview your spending\n\n* Search by merchant, and narrow the list with a chip for each filter: date, type, category, account, amount and source.\n* See spending by category and date range, with the change against the last period.\n* Set monthly category budgets and track bank, cash, card and wallet balances.\n* Split bills and track who owes what.\n\nChoose how it looks\n\n* Start with Billi orange, choose from 32 fixed palettes or use your Android wallpaper colours.\n* Switch on dark mode, AMOLED black, high contrast or reduced motion. Hide credit cards and debts from Home.\n* Meet Billi, a ginger cat who is also a wallet. The cat appears during setup, on empty screens, while AI reads and on the lock screen.\n* Use home screen widgets for balances and quick entry. The layout adapts to phones, foldables and tablets.\n\nPrivacy and backups\n\n* Billi processes bank SMS on your phone.\n* On supported phones, Gemini Nano can read notes and images on the device. You can also use your own key for a compatible AI provider.\n* On Android 16, Android AppFunctions lets assistants the system allows add transactions and read balances, spending, budgets and recent transactions. Turn it off under Privacy & security. Gemini can't use these yet: Billi first has to be registered with Google as a connected app.\n* Lock the app with biometrics or your screen lock. Hide amounts with one tap.\n* Back up to Google Drive, Nextcloud or a file. Set a password to encrypt the backup with AES-256-GCM. Export transactions to CSV or PDF.\n\nWhy it asks for permissions\n\n* SMS, to import bank alerts if you enable SMS import.\n* Microphone, to record voice notes in Add with AI.\n* Network, for backup, sync and an AI provider you configure.\n* Biometrics, for app lock.\n\nThe same app runs in a browser at https://billi.taf.sh, with its data stored in that browser.\n",
       "issueTracker": "https://github.com/tashifkhan/Billi/issues",
       "license": "AGPL-3.0-or-later",
@@ -30,7 +30,7 @@
       "webSite": "https://tashif.codes/projects/billi",
       "added": 1795378908000,
       "packageName": "sh.taf.billi",
-      "lastUpdated": 1795925862000,
+      "lastUpdated": 1796098201000,
       "localized": {
         "en-US": {
           "featureGraphic": "featureGraphic_Fw7tTFu5V3Kcy_VSSY9DD4y1jThMJbv9TxWioXStZJA=.jpg",
@@ -64,7 +64,7 @@
             "03.png"
           ],
           "video": "https://taf.sh/media/billi/demo.mp4",
-          "whatsNew": "* Debts now uses a stacked-coins icon in the app and on the Android home screen widget.\n"
+          "whatsNew": "* Swipe back on Android to preview the screen you're returning to from a transaction, settings, an analytics group, or a person's debt page.\n* Updated bank SMS parsing for Mashreq Egypt, CIB Egypt, Belarusbank, and HDFC credit cards.\n"
         }
       }
     },
@@ -77,7 +77,7 @@
         "Internet"
       ],
       "changelog": "https://github.com/tashifkhan/delhi-metro/releases",
-      "suggestedVersionCode": "362",
+      "suggestedVersionCode": "372",
       "description": "Delhi NCR Metro plans trips across the Delhi Metro and the Noida Metro Aqua Line in one app. The two operators do not share tickets, so a trip that crosses between them shows the walk at Sector 52 and 51 and a separate fare for each.\n\nPlan a trip\n\n* Shortest route and fewest changes, side by side, with time, fare, every station and where to change\n* Weekday and weekend fares, and first and last train times\n* Cross-network trips with a walk leg and split fares\n* Book tickets on WhatsApp from a journey, one step per operator\n* Your planned journeys stay available offline\n\nStations and lines\n\n* Station search by name or code\n* Station pages with gates, lifts, platforms, facilities, parking and nearby places\n* Lines with ordered stations and interchange badges\n\nMap and alerts\n\n* A network map drawn from station coordinates, with pan, pinch zoom and station search\n* The official DMRC and NMRC maps, with save to gallery\n* Service alerts from both operators\n* Lines, stations and alerts stay readable when the network drops\n\nAppearance\n\n* Material You colours, fixed palettes, dark mode and AMOLED black\n* High contrast, haptics, and slide, fade or no page animations\n\nWhy it asks for permissions\n\n* Network, to fetch routes, fares and alerts\n* Photos, to save a network map to your gallery\n\nThe same app runs in a browser at https://ncr-metro.tashif.codes. It is not an official DMRC or NMRC app.\n",
       "issueTracker": "https://github.com/tashifkhan/delhi-metro/issues",
       "license": "MIT",
@@ -87,7 +87,7 @@
       "webSite": "https://tashif.codes/projects/delhi-metro",
       "added": 1794159405000,
       "packageName": "codes.tashif.delhimetro",
-      "lastUpdated": 1795925863000,
+      "lastUpdated": 1796098201000,
       "localized": {
         "en-US": {
           "featureGraphic": "featureGraphic_FLIOFS4CVVL_IZVKPAo-CNFfyRw9dNLXTAkoqiy108k=.jpg",
@@ -103,7 +103,7 @@
             "2611-08.jpg"
           ],
           "video": "https://taf.sh/media/delhi-metro/cuts/phone.mp4",
-          "whatsNew": "* The near-me button on the map finds your closest station in the Android and iOS apps too.\n* ncr-metro.tashif.codes/api and the Swagger docs at /api/docs link the web app and the Android app.\n* Opening dmrc-rest-api.vercel.app in a browser now takes you to ncr-metro.tashif.codes.\n* Most Android phones, 16 MB.\n* Older 32-bit ARM phones, 15 MB.\n"
+          "whatsNew": "Production Android APKs built with EAS for arm64-v8a and armeabi-v7a.\n\n* On Android, swipe back from the app's main screen to preview the home screen before you leave.\n"
         }
       }
     },
@@ -116,7 +116,7 @@
         "Internet"
       ],
       "changelog": "https://github.com/tashifkhan/blr-metro/releases",
-      "suggestedVersionCode": "12",
+      "suggestedVersionCode": "13",
       "description": "Namma Metro is a journey planner for the Bengaluru metro. Station names\nand fares come from the public BMRCL service.\n\nPlan a trip by least distance or fewest changes and see the token, smart\ncard peak, smart card off-peak and group ticket fares. Search stations in\nEnglish or Kannada, browse each line in order, follow BMRCL notices, and\npan around the network map. Stations and planned journeys stay available\noffline.\n\nBMRCL publishes no travel times, first or last trains, gates or platforms,\nso the app leaves those out.\n\nReleases are built with Expo EAS, published on GitHub Releases, and\nmirrored into this F-Droid repository.\n\nPackage ID: codes.tashif.blrmetro\n",
       "issueTracker": "https://github.com/tashifkhan/blr-metro/issues",
       "license": "MIT",
@@ -126,7 +126,7 @@
       "webSite": "https://blr-metro.tashif.codes",
       "added": 1795128343000,
       "packageName": "codes.tashif.blrmetro",
-      "lastUpdated": 1795925864000,
+      "lastUpdated": 1796098203000,
       "localized": {
         "en-US": {
           "icon": "icon_cMJtmGDYOwTnoGkuU2ZWBO2w4FxPAnoxPBHHYPM1KBM=.png",
@@ -140,7 +140,7 @@
             "2611-07.jpg",
             "2611-08.jpg"
           ],
-          "whatsNew": "* Directions to a station open the right place.\n* Every station on the network map sits where it really is.\n* The near-me button on the map finds your closest station in the Android and iOS apps too.\n* blr-metro.tashif.codes/api has an overview page that links the web app, the Android app and the docs.\n* blr-metro.vercel.app now redirects to blr-metro.tashif.codes.\n* NammaMetro-v1.2.0.apk\n"
+          "whatsNew": "* On Android, swipe back from the app's main screen to preview the home screen before you leave.\n"
         }
       }
     },
@@ -153,7 +153,7 @@
         "Internet"
       ],
       "changelog": "https://github.com/tashifkhan/Patchwork/releases",
-      "suggestedVersionCode": "31",
+      "suggestedVersionCode": "32",
       "description": "Patchwork pulls your tasks out of the places they are scattered across and puts them in one app. It signs in to each service and edits your work where it already lives.\n\nWhat it connects to\n\n* CalDAV tasks from Nextcloud or any CalDAV server, with subtasks, tags, priorities, due dates, reminders and Markdown notes. Edits use ETags, so two devices do not overwrite each other\n* Nextcloud Deck boards. Drag cards, reorder columns, and create or edit everything from the app\n* Jira boards with sprints, a backlog, drag and drop that updates the rank, and a full issue editor\n* GitHub issues across repositories. Sign in with device flow or a token, then create, close and reopen issues\n* More than one GitHub or Jira account at a time\n\nOther features\n\n* AI import that drafts tasks from a photo of handwritten notes or a description. You review every task before it is saved\n* Bring your own model. OpenAI, Anthropic, Google, DeepSeek, OpenRouter, NVIDIA, OpenCode Zen, RelayRoom or any OpenAI compatible endpoint\n* Voice dictation\n* Add a task to a calendar on the device\n* Home screen widgets for today and upcoming tasks\n* Material You colours, fixed palettes, high contrast and a pure black AMOLED mode\n* Layouts for tablets and foldables\n\nPrivacy\n\nCredentials and API keys stay on the device in secure storage, and the app talks to your servers directly. There is no Patchwork server in between.\n\nWhy it asks for permissions\n\n* Camera and photos, to import tasks from a photo of your notes\n* Microphone, for voice dictation\n* Calendar, to add a task to a calendar you pick\n* Notifications, for task reminders\n\nSlack and Linear integrations are planned.\n",
       "issueTracker": "https://github.com/tashifkhan/Patchwork/issues",
       "license": "MIT",
@@ -163,7 +163,7 @@
       "webSite": "https://tashif.codes/projects/patchwork",
       "added": 1794087336000,
       "packageName": "codes.tashhif.patchwork",
-      "lastUpdated": 1795925865000,
+      "lastUpdated": 1796098202000,
       "localized": {
         "en-US": {
           "featureGraphic": "featureGraphic_zirO87Sd4iMOpxMrlN41BCRRYxbAXzfs8ZiZLg5vANE=.jpg",
@@ -179,13 +179,188 @@
             "1141-08-drag.jpg"
           ],
           "video": "https://taf.sh/media/patchwork/demo.mp4",
-          "whatsNew": "* Swipe left or right on the day timeline to move one day at a time.\n* Add Week, Next up, Progress, Focus, and Quick add widgets on Android and iOS.\n* Calendar opens near the current time or the first scheduled item on the selected day.\n* Android widgets use your wallpaper colours and adapt when resized.\n* Tasks opens with your last sync while CalDAV refreshes on Android and iOS.\n* On Android, the pull-to-refresh indicator follows the drag and shows when to release.\n"
+          "whatsNew": "* On Android, a back swipe previews leaving the current screen.\n* Connect Tasks.org Cloud with a generated app password, or share lists with OpenTasks by connecting Patchwork to the same CalDAV server you use in DAVx\u2075.\n* The CalDAV service picker fills in known server addresses, including Fastmail, mailbox.org, and Posteo.\n"
         }
       }
     }
   ],
   "packages": {
     "codes.tashhif.patchwork": [
+      {
+        "added": 1796098202000,
+        "apkName": "codes.tashhif.patchwork_32.apk",
+        "hash": "8dfbb34687d31c6b5e038146d0cbada50cc83ec5695b01dc79e03dd75a8622f6",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "codes.tashhif.patchwork",
+        "sig": "76f6a3560d2758446bd90127a81ea7de",
+        "signer": "40d44ae28eb4751de2f3195185677ba128d767941e0776cdeac109e34bae769b",
+        "size": 54632623,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.MODIFY_AUDIO_SETTINGS",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.POST_PROMOTED_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.READ_CALENDAR",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.RECORD_AUDIO",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.USE_BIOMETRIC",
+            null
+          ],
+          [
+            "android.permission.USE_FINGERPRINT",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_CALENDAR",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "com.google.android.apps.aicore.service.BIND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "com.google.android.c2dm.permission.RECEIVE",
+            null
+          ],
+          [
+            "codes.tashhif.patchwork.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ],
+          [
+            "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+            null
+          ],
+          [
+            "com.sec.android.provider.badge.permission.READ",
+            null
+          ],
+          [
+            "com.sec.android.provider.badge.permission.WRITE",
+            null
+          ],
+          [
+            "com.htc.launcher.permission.READ_SETTINGS",
+            null
+          ],
+          [
+            "com.htc.launcher.permission.UPDATE_SHORTCUT",
+            null
+          ],
+          [
+            "com.sonyericsson.home.permission.BROADCAST_BADGE",
+            null
+          ],
+          [
+            "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+            null
+          ],
+          [
+            "com.anddoes.launcher.permission.UPDATE_COUNT",
+            null
+          ],
+          [
+            "com.majeur.launcher.permission.UPDATE_BADGE",
+            null
+          ],
+          [
+            "com.huawei.android.launcher.permission.CHANGE_BADGE",
+            null
+          ],
+          [
+            "com.huawei.android.launcher.permission.READ_SETTINGS",
+            null
+          ],
+          [
+            "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+            null
+          ],
+          [
+            "android.permission.READ_APP_BADGE",
+            null
+          ],
+          [
+            "com.oppo.launcher.permission.READ_SETTINGS",
+            null
+          ],
+          [
+            "com.oppo.launcher.permission.WRITE_SETTINGS",
+            null
+          ],
+          [
+            "me.everything.badger.permission.BADGE_COUNT_READ",
+            null
+          ],
+          [
+            "me.everything.badger.permission.BADGE_COUNT_WRITE",
+            null
+          ]
+        ],
+        "versionCode": 32,
+        "versionName": "1.16.0"
+      },
       {
         "added": 1795925865000,
         "apkName": "codes.tashhif.patchwork_31.apk",
@@ -2440,6 +2615,68 @@
     ],
     "codes.tashif.blrmetro": [
       {
+        "added": 1796098203000,
+        "apkName": "codes.tashif.blrmetro_13.apk",
+        "hash": "b6c61a2229f99e13b13fe036973a14d15c309e1c09b9a2a613c02b530c435852",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "codes.tashif.blrmetro",
+        "sig": "da52fe91f6485a13a321e87443ade53a",
+        "signer": "d1225e4c010df5bb7fa288262aa210c591d24c02bbbdb664e9f2a69664aa7b20",
+        "size": 98836986,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_FINE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "codes.tashif.blrmetro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 13,
+        "versionName": "1.2.1"
+      },
+      {
         "added": 1795925864000,
         "apkName": "codes.tashif.blrmetro_12.apk",
         "hash": "fcf8ef03755f84ac17facc3bc53e80914d457c276ef5c874049346ba03dfbfc4",
@@ -2711,6 +2948,132 @@
       }
     ],
     "codes.tashif.delhimetro": [
+      {
+        "added": 1796098200000,
+        "apkName": "codes.tashif.delhimetro_372.apk",
+        "hash": "252652ad629cc656da8e805f2ffbb6fd7db62415e099af121ee3bea3d7023a5f",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "codes.tashif.delhimetro",
+        "sig": "e279fc012c64a59157be7ad09db800a1",
+        "signer": "9533c97fae5bc77cdcc412b23957e12669d5515c6181e4f04fbc5e78a2f22933",
+        "size": 15874385,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_FINE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "codes.tashif.delhimetro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 372,
+        "versionName": "1.11.1"
+      },
+      {
+        "added": 1796098201000,
+        "apkName": "codes.tashif.delhimetro_371.apk",
+        "hash": "5a250121a720e9aa369115c48a326bfbb80feb16e88baf2cd53f5034d1de02b9",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "armeabi-v7a"
+        ],
+        "packageName": "codes.tashif.delhimetro",
+        "sig": "e279fc012c64a59157be7ad09db800a1",
+        "signer": "9533c97fae5bc77cdcc412b23957e12669d5515c6181e4f04fbc5e78a2f22933",
+        "size": 14987017,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_FINE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "codes.tashif.delhimetro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 371,
+        "versionName": "1.11.1"
+      },
       {
         "added": 1795925863000,
         "apkName": "codes.tashif.delhimetro_362.apk",
@@ -3441,6 +3804,88 @@
       }
     ],
     "sh.taf.billi": [
+      {
+        "added": 1796098201000,
+        "apkName": "sh.taf.billi_26.apk",
+        "hash": "35f9e355996f328abc420485eef6945d1335f50aa2dd0cb0f03c03de271a1c85",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "sh.taf.billi",
+        "sig": "acb86eb55a28f6e0e08dad36111ce604",
+        "signer": "229f88c55e3af815c4474a1d117c59c8033db83f2f9556b5b32a17347e95b8be",
+        "size": 35496668,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.READ_SMS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_SMS",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.USE_BIOMETRIC",
+            null
+          ],
+          [
+            "android.permission.RECORD_AUDIO",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.USE_FINGERPRINT",
+            null
+          ],
+          [
+            "com.google.android.apps.aicore.service.BIND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "sh.taf.billi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 26,
+        "versionName": "2.0.6"
+      },
       {
         "added": 1795925862000,
         "apkName": "sh.taf.billi_25.apk",
