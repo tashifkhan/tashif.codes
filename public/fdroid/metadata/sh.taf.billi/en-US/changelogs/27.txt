@@ -1,0 +1,5 @@
+* A new Investments tab for Indian holdings: stocks, mutual funds, EPF, PPF, NPS, FDs, bonds, gold, crypto and anything else.
+* Add a lump sum, or start a SIP that runs like a subscription.
+* Spending filed under the Investments category that no holding has claimed waits in a banner at the top, so you can file each payment under a holding.
+* Update a holding's value any time.
+* The portfolio card shows what everything is worth, what you put in, and your return.
