@@ -1,0 +1,1 @@
+* Brand logos now show on transactions: in every transaction list, at the top of a transaction's page, and next to merchants in Analytics.
