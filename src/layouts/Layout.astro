@@ -383,7 +383,11 @@ const showAmbientChrome = !isDocsReader;
 		<SettingsDock client:load />
 		<Haptics />
 		<PostHog />
-		<Analytics />
+		<Analytics
+			scriptSrc="/_va/script.js"
+			viewEndpoint="/_va/view"
+			eventEndpoint="/_va/event"
+		/>
 		<script>
 			import {
 				abortPortfolioWebmcp,

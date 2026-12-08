@@ -62,9 +62,5 @@ export default defineConfig({
       serialize: (item) => ({ ...item, url: item.url.replace(/(?<=[^/])\/+$/, '').replace(/^(https:\/\/[^/]+)$/, '$1/') }),
     })
   ],
-  adapter: vercel({
-    webAnalytics: {
-      enabled: true,
-    },
-  }),
+  adapter: vercel(),
 });

@@ -8,6 +8,10 @@
 	},
 	"rewrites": [
 		{
+			"source": "/_va/:match*",
+			"destination": "/_vercel/insights/:match*"
+		},
+		{
 			"source": "/u/:path*",
 			"destination": "https://u.tashif.codes/:path*"
 		},
@@ -102,7 +106,7 @@
 			"permanent": true
 		},
 		{
-			"source": "/:path((?!(?:ph|u|api|proxy|static|_vercel|_astro)(?:/|$)).+)/",
+			"source": "/:path((?!(?:ph|u|api|proxy|static|_vercel|_va|_astro)(?:/|$)).+)/",
 			"destination": "/:path",
 			"permanent": true
 		},
@@ -134,7 +138,7 @@
 	],
 	"headers": [
 		{
-			"source": "/(.*)",
+			"source": "/((?!_va(?:/|$)).*)",
 			"headers": [
 				{
 					"key": "Permissions-Policy",
