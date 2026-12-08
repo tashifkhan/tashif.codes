@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "export_date": "2026-11-19T18:59:11.260568+00:00",
+  "export_date": "2026-12-08T16:35:21.797386+00:00",
   "source": "vercel_request_metrics"
  },
  "timeseries": [
@@ -31,6 +31,139 @@
    "visitors": 18,
    "bounce_rate": 0,
    "migration_date": "2026-11-18"
+  },
+  {
+   "date": "2026-11-18T18:30:00Z",
+   "pageviews": 54,
+   "visitors": 12,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-19"
+  },
+  {
+   "date": "2026-11-19T18:30:00Z",
+   "pageviews": 13,
+   "visitors": 7,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-20"
+  },
+  {
+   "date": "2026-11-20T18:30:00Z",
+   "pageviews": 12,
+   "visitors": 8,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-21"
+  },
+  {
+   "date": "2026-11-21T18:30:00Z",
+   "pageviews": 10,
+   "visitors": 5,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-22"
+  },
+  {
+   "date": "2026-11-22T18:30:00Z",
+   "pageviews": 13,
+   "visitors": 5,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-23"
+  },
+  {
+   "date": "2026-11-23T18:30:00Z",
+   "pageviews": 227,
+   "visitors": 10,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-24"
+  },
+  {
+   "date": "2026-11-24T18:30:00Z",
+   "pageviews": 10,
+   "visitors": 6,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-25"
+  },
+  {
+   "date": "2026-11-25T18:30:00Z",
+   "pageviews": 23,
+   "visitors": 11,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-26"
+  },
+  {
+   "date": "2026-11-26T18:30:00Z",
+   "pageviews": 36,
+   "visitors": 11,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-27"
+  },
+  {
+   "date": "2026-11-27T18:30:00Z",
+   "pageviews": 8,
+   "visitors": 8,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-28"
+  },
+  {
+   "date": "2026-11-28T18:30:00Z",
+   "pageviews": 30,
+   "visitors": 11,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-29"
+  },
+  {
+   "date": "2026-11-29T18:30:00Z",
+   "pageviews": 17,
+   "visitors": 8,
+   "bounce_rate": 0,
+   "migration_date": "2026-11-30"
+  },
+  {
+   "date": "2026-11-30T18:30:00Z",
+   "pageviews": 17,
+   "visitors": 17,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-01"
+  },
+  {
+   "date": "2026-12-01T18:30:00Z",
+   "pageviews": 27,
+   "visitors": 25,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-02"
+  },
+  {
+   "date": "2026-12-02T18:30:00Z",
+   "pageviews": 4,
+   "visitors": 4,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-03"
+  },
+  {
+   "date": "2026-12-03T18:30:00Z",
+   "pageviews": 16,
+   "visitors": 9,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-04T18:30:00Z",
+   "pageviews": 14,
+   "visitors": 6,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-05"
+  },
+  {
+   "date": "2026-12-05T18:30:00Z",
+   "pageviews": 9,
+   "visitors": 9,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-06"
+  },
+  {
+   "date": "2026-12-06T18:30:00Z",
+   "pageviews": 4,
+   "visitors": 4,
+   "bounce_rate": 0,
+   "migration_date": "2026-12-07"
   }
  ],
  "stats": {
@@ -144,6 +277,12 @@
     "migration_date": "2026-11-16"
    },
    {
+    "key": "/api/v1/stations/search",
+    "pageviews": 39,
+    "visitors": 38,
+    "migration_date": "2026-11-17"
+   },
+   {
     "key": "/api/v1/news",
     "pageviews": 39,
     "visitors": 38,
@@ -151,9 +290,9 @@
    },
    {
     "key": "/api/v1/stations/search",
-    "pageviews": 39,
-    "visitors": 38,
-    "migration_date": "2026-11-17"
+    "pageviews": 18,
+    "visitors": 18,
+    "migration_date": "2026-11-18"
    },
    {
     "key": "/api/v1/news",
@@ -163,9 +302,663 @@
    },
    {
     "key": "/api/v1/stations/search",
-    "pageviews": 18,
-    "visitors": 18,
-    "migration_date": "2026-11-18"
+    "pageviews": 19,
+    "visitors": 11,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 19,
+    "visitors": 11,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 5,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/v1/health",
+    "pageviews": 5,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/v1/stations/VWIA",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/docs",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/health",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/openapi.json",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/v1",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "/api/front-domains/checkpoint",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "/api/front-domains/checkpoint",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-11-22"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-11-22"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "/api/v1/journeys/plan",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "/api/v1/stations/HSRL",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 72,
+    "visitors": 10,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 53,
+    "visitors": 4,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/journeys/plan",
+    "pageviews": 27,
+    "visitors": 2,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/stations/WHTM",
+    "pageviews": 24,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 17,
+    "visitors": 6,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/maps",
+    "pageviews": 16,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/maps/schematic/file",
+    "pageviews": 11,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/maps/phase/file",
+    "pageviews": 4,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/lines/PK/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/stations/HIMU",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/stations/VWIA",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/config",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/env",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/keys",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/settings",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 15,
+    "visitors": 9,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "/api/v1/maps",
+    "pageviews": 3,
+    "visitors": 2,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "/api/v1/maps/phase/file",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "/api/v1/bmrcl/maps/schematic",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "/api/v1/stations/1",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 24,
+    "visitors": 11,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 5,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "/api/v1/journeys/plan",
+    "pageviews": 3,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "/api/v1/lines/PL/stations",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "/api/v1/stations/KGWA",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 7,
+    "visitors": 7,
+    "migration_date": "2026-11-28"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-28"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 14,
+    "visitors": 10,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/stations/VWIA",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/docs",
+    "pageviews": 3,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/maps",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/lines/PL/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/maps/phase/file",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/maps/schematic/file",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/stations/BIET",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/stations/WHTM",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 7,
+    "visitors": 7,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/journeys/plan",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/health",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/lines/2/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/lines/GL/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/lines/YL/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 7,
+    "visitors": 7,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/docs",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/journeys/plan",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/maps",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/health",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/lines/PL/stations",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/stations/KGWA",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 7,
+    "visitors": 7,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/docs",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 3,
+    "visitors": 3,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/journeys/plan",
+    "pageviews": 3,
+    "visitors": 3,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/maps",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/health",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/lines/PL/stations",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/news",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/stations/KGWA",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-03"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 7,
+    "visitors": 7,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "/api/config",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "/api/env",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "/api/keys",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "/api/settings",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "/api/v1/lines",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/docs",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/KGWA",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/DJNR",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/HUL",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/HULI",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/PINK",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/PINK_HUL",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/PINK_SGP",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/RVR",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 9,
+    "visitors": 9,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "/api/v1/stations/search",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-07"
    }
   ],
   "referrer": [
@@ -252,6 +1045,372 @@
     "pageviews": 16,
     "visitors": 8,
     "migration_date": "2026-11-18"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 16,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 10,
+    "visitors": 5,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 8,
+    "visitors": 4,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro-1imzhm4j6-tashifkhans-projects.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro-7d34242mz-tashifkhans-projects.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro-966gpdjs2-tashifkhans-projects.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro-l2vv52062-tashifkhans-projects.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro-qu5g41ttt-tashifkhans-projects.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 10,
+    "visitors": 5,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 6,
+    "visitors": 4,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 6,
+    "visitors": 3,
+    "migration_date": "2026-11-22"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-22"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 9,
+    "visitors": 3,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 4,
+    "visitors": 2,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 172,
+    "visitors": 2,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 51,
+    "visitors": 6,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "blr-metro-p1znn9o8i-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 4,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 6,
+    "visitors": 4,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 5,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "blr-metro-4se3t9qg8-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "blr-metro-bgs5yef44-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "blr-metro-nk31709t2-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "blr-metro-r6tzplakz-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 26,
+    "visitors": 7,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "blr-metro-c8rxp05gc-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "blr-metro-irzkev7qp-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "blr-metro-q0y12g98g-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-11-28"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-28"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 20,
+    "visitors": 6,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 4,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "blr-metro-67q9tprn5-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "blr-metro-9cg9qkzd7-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 11,
+    "visitors": 7,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 6,
+    "visitors": 2,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 10,
+    "visitors": 10,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 5,
+    "visitors": 5,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "blr-metro-delebn1f4-tashifkhans-projects.vercel.app",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 20,
+    "visitors": 20,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 7,
+    "visitors": 5,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-03"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 7,
+    "visitors": 7,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 5,
+    "visitors": 2,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "blr-metro.vercel.app",
+    "pageviews": 4,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 8,
+    "visitors": 2,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 6,
+    "visitors": 5,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "(no referrer)",
+    "pageviews": 3,
+    "visitors": 3,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "blr-metro.tashif.codes",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-07"
    }
   ],
   "country": [
@@ -268,6 +1427,12 @@
     "migration_date": "2026-11-15"
    },
    {
+    "key": "NL",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-15"
+   },
+   {
     "key": "CA",
     "pageviews": 2,
     "visitors": 1,
@@ -275,12 +1440,6 @@
    },
    {
     "key": "DE",
-    "pageviews": 2,
-    "visitors": 1,
-    "migration_date": "2026-11-15"
-   },
-   {
-    "key": "NL",
     "pageviews": 2,
     "visitors": 1,
     "migration_date": "2026-11-15"
@@ -314,6 +1473,354 @@
     "pageviews": 36,
     "visitors": 18,
     "migration_date": "2026-11-18"
+   },
+   {
+    "key": "US",
+    "pageviews": 36,
+    "visitors": 10,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "IN",
+    "pageviews": 16,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "NL",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-19"
+   },
+   {
+    "key": "US",
+    "pageviews": 8,
+    "visitors": 4,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "CN",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "AU",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "GB",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-20"
+   },
+   {
+    "key": "US",
+    "pageviews": 9,
+    "visitors": 5,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "CN",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "GB",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-21"
+   },
+   {
+    "key": "US",
+    "pageviews": 10,
+    "visitors": 5,
+    "migration_date": "2026-11-22"
+   },
+   {
+    "key": "US",
+    "pageviews": 8,
+    "visitors": 4,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "IN",
+    "pageviews": 5,
+    "visitors": 1,
+    "migration_date": "2026-11-23"
+   },
+   {
+    "key": "IN",
+    "pageviews": 217,
+    "visitors": 4,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "US",
+    "pageviews": 10,
+    "visitors": 6,
+    "migration_date": "2026-11-24"
+   },
+   {
+    "key": "US",
+    "pageviews": 8,
+    "visitors": 5,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "IN",
+    "pageviews": 2,
+    "visitors": 1,
+    "migration_date": "2026-11-25"
+   },
+   {
+    "key": "US",
+    "pageviews": 14,
+    "visitors": 8,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "IN",
+    "pageviews": 9,
+    "visitors": 3,
+    "migration_date": "2026-11-26"
+   },
+   {
+    "key": "IN",
+    "pageviews": 22,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "US",
+    "pageviews": 12,
+    "visitors": 8,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "CN",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "EC",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-27"
+   },
+   {
+    "key": "US",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-11-28"
+   },
+   {
+    "key": "CN",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-28"
+   },
+   {
+    "key": "IN",
+    "pageviews": 20,
+    "visitors": 3,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "US",
+    "pageviews": 9,
+    "visitors": 7,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "CN",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-11-29"
+   },
+   {
+    "key": "IN",
+    "pageviews": 11,
+    "visitors": 2,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "US",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "CN",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-11-30"
+   },
+   {
+    "key": "US",
+    "pageviews": 14,
+    "visitors": 14,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "BR",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "FR",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "PH",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-01"
+   },
+   {
+    "key": "US",
+    "pageviews": 14,
+    "visitors": 14,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "IN",
+    "pageviews": 3,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "CH",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "SK",
+    "pageviews": 2,
+    "visitors": 2,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "BH",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "DE",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "DK",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "LA",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "NG",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "SE",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-02"
+   },
+   {
+    "key": "US",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-03"
+   },
+   {
+    "key": "SG",
+    "pageviews": 8,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "US",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "IN",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "GB",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-04"
+   },
+   {
+    "key": "IN",
+    "pageviews": 9,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "US",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "TR",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-05"
+   },
+   {
+    "key": "US",
+    "pageviews": 6,
+    "visitors": 6,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "DE",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "HK",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "IN",
+    "pageviews": 1,
+    "visitors": 1,
+    "migration_date": "2026-12-06"
+   },
+   {
+    "key": "US",
+    "pageviews": 4,
+    "visitors": 4,
+    "migration_date": "2026-12-07"
    }
   ],
   "device_type": [],
@@ -807,6 +2314,1646 @@
    "country": "US",
    "pageviews": 8,
    "visitors": 8
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/health",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 5,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 5,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro-1imzhm4j6-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro-7d34242mz-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro-966gpdjs2-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro-l2vv52062-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro-qu5g41ttt-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-1imzhm4j6-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-7d34242mz-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-966gpdjs2-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-l2vv52062-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-qu5g41ttt-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/VWIA",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/health",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/openapi.json",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "NL",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-19",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "NL",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/front-domains/checkpoint",
+   "referrer": "(no referrer)",
+   "country": "GB",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "AU",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-20",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "AU",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/front-domains/checkpoint",
+   "referrer": "(no referrer)",
+   "country": "GB",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/front-domains/checkpoint",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-21",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-22",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 3,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-22",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 3,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-22",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-22",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/stations/HSRL",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-23",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 53,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 43,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 23,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/WHTM",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 20,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/maps",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 12,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 12,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 10,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/news",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 10,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/maps/schematic/file",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 9,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 4,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/maps",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 4,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 4,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/WHTM",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 4,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 3,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 3,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/maps/phase/file",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/maps/phase/file",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/maps/schematic/file",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-p1znn9o8i-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/lines/PK/stations",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/HIMU",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-24",
+   "path": "/api/v1/stations/VWIA",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/config",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/env",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/keys",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/settings",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.vercel.app",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-25",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.vercel.app",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/maps",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/maps/phase/file",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-4se3t9qg8-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-bgs5yef44-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-nk31709t2-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-r6tzplakz-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/bmrcl/maps/schematic",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.vercel.app",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/maps",
+   "referrer": "blr-metro.vercel.app",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/1",
+   "referrer": "blr-metro.vercel.app",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-26",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 8,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 5,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 3,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/lines/PL/stations",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-c8rxp05gc-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-irzkev7qp-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-q0y12g98g-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/KGWA",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-27",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "EC",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-28",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-28",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-28",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-28",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 4,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 3,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 3,
+   "visitors": 3
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/VWIA",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 3,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/maps",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-67q9tprn5-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-9cg9qkzd7-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/lines/PL/stations",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/maps/phase/file",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/maps/schematic/file",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/news",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/BIET",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/VWIA",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-29",
+   "path": "/api/v1/stations/WHTM",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/health",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/lines/2/stations",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/lines/GL/stations",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/lines/YL/stations",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/stations",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "CN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-11-30",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 5,
+   "visitors": 5
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro-delebn1f4-tashifkhans-projects.vercel.app",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "BR",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "FR",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/health",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "PH",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/lines/PL/stations",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/maps",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/news",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-01",
+   "path": "/api/v1/stations/KGWA",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "DE",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "SE",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/health",
+   "referrer": "(no referrer)",
+   "country": "CH",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/health",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "(no referrer)",
+   "country": "BH",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/journeys/plan",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "CH",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/lines",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/lines/PL/stations",
+   "referrer": "(no referrer)",
+   "country": "LA",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/lines/PL/stations",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/maps",
+   "referrer": "(no referrer)",
+   "country": "NG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/maps",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/news",
+   "referrer": "(no referrer)",
+   "country": "DK",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/news",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/stations/KGWA",
+   "referrer": "(no referrer)",
+   "country": "SK",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/stations/KGWA",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "SK",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-02",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-03",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 6,
+   "visitors": 6
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/config",
+   "referrer": "(no referrer)",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/config",
+   "referrer": "blr-metro.vercel.app",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/env",
+   "referrer": "(no referrer)",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/env",
+   "referrer": "blr-metro.vercel.app",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/keys",
+   "referrer": "(no referrer)",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/keys",
+   "referrer": "blr-metro.vercel.app",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/settings",
+   "referrer": "(no referrer)",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/settings",
+   "referrer": "blr-metro.vercel.app",
+   "country": "SG",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/v1/lines",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-04",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "GB",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/docs",
+   "referrer": "(no referrer)",
+   "country": "TR",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/DJNR",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/HUL",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/HULI",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/KGWA",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/PINK",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/PINK_HUL",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/PINK_SGP",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/RVR",
+   "referrer": "(no referrer)",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-05",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-06",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
+  },
+  {
+   "date": "2026-12-06",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "US",
+   "pageviews": 2,
+   "visitors": 2
+  },
+  {
+   "date": "2026-12-06",
+   "path": "/api/v1/stations/search",
+   "referrer": "(no referrer)",
+   "country": "DE",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-06",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "HK",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-06",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "IN",
+   "pageviews": 1,
+   "visitors": 1
+  },
+  {
+   "date": "2026-12-07",
+   "path": "/api/v1/stations/search",
+   "referrer": "blr-metro.tashif.codes",
+   "country": "US",
+   "pageviews": 4,
+   "visitors": 4
   }
  ]
 }
