@@ -1,0 +1,86 @@
+---
+import { ChevronRight } from "lucide-react";
+import ProjectCard from "./ProjectCard.astro";
+import { groups } from "../../data/projectCuration";
+import { hasAnalytics, getAnalyticsSlug } from "../../data/analyticsProjects";
+import type { AnalyticsProject, Project } from "@/types";
+
+interface Props {
+	projects: Project[];
+	analyticsProjects: AnalyticsProject[];
+	/** Gap classes; the column layout is shared. */
+	gap?: string;
+}
+
+const { projects, analyticsProjects, gap = "gap-4 sm:gap-6" } = Astro.props;
+const gridClass = `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${gap}`;
+
+// `projects` already arrives in display order from src/data/projects.ts.
+const main = projects.filter((p) => !p.group);
+const sections = groups
+	.map((group) => ({ group, items: projects.filter((p) => p.group === group.id) }))
+	.filter((s) => s.items.length > 0);
+---
+
+<div class={gridClass} data-project-grid>
+	{
+		main.map((project) => (
+			<div
+				class="h-full"
+				data-project-item-card
+				data-has-live-link={Boolean(project.live_website_url)}
+				data-has-releases={Boolean(project.hasReleases || project.releases?.length)}
+			>
+				<ProjectCard
+					project={project}
+					hasAnalytics={hasAnalytics(project.slug, analyticsProjects)}
+					analyticsSlug={getAnalyticsSlug(project.slug)}
+				/>
+			</div>
+		))
+	}
+</div>
+
+{
+	sections.map(({ group, items }) => (
+		<details
+			class="group/section mt-8 sm:mt-10"
+			open={!group.collapsed}
+			data-project-group={group.id}
+		>
+			<summary class="mb-4 flex cursor-pointer list-none items-baseline gap-2 select-none [&::-webkit-details-marker]:hidden">
+				<ChevronRight
+					className="h-4 w-4 shrink-0 self-center text-muted-foreground transition-transform group-open/section:rotate-90"
+					aria-hidden="true"
+				/>
+				<h3 class="font-sans text-base font-semibold tracking-tight text-foreground">
+					{group.title}
+				</h3>
+				<span class="font-mono text-xs tabular-nums text-muted-foreground" data-project-group-count>
+					{items.length}
+				</span>
+				{group.description && (
+					<span class="hidden truncate text-sm text-muted-foreground sm:inline">
+						{group.description}
+					</span>
+				)}
+			</summary>
+			<div class={gridClass} data-project-grid>
+				{items.map((project) => (
+					<div
+						class="h-full"
+						data-project-item-card
+						data-has-live-link={Boolean(project.live_website_url)}
+						data-has-releases={Boolean(project.hasReleases || project.releases?.length)}
+					>
+						<ProjectCard
+							project={project}
+							hasAnalytics={hasAnalytics(project.slug, analyticsProjects)}
+							analyticsSlug={getAnalyticsSlug(project.slug)}
+						/>
+					</div>
+				))}
+			</div>
+		</details>
+	))
+}

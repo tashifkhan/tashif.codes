@@ -36,6 +36,8 @@ export interface Project {
 	slug: string;
 	// Optional metadata
 	pinned?: boolean;
+	/** `ProjectGroup.id` from src/data/projectCuration.ts, unset for the main grid. */
+	group?: string;
 	stars?: number;
 	forks?: number;
 	/** Last push date (ISO), mirrored from GitHub when available. */

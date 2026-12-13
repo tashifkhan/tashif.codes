@@ -18,7 +18,7 @@ import Resume from "../components/resume/Resume.astro";
 import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
 import { owner } from "../data/profile";
-import { getTab, type TabId } from "../lib/tabs";
+import { getTab, pageTitle, type TabId } from "../lib/tabs";
 import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE } from "../lib/seo";
 
 interface Props {
@@ -29,10 +29,8 @@ interface Props {
 const { activeTab = "projects", description = DEFAULT_DESCRIPTION } =
 	Astro.props;
 
-const { titleLabel } = getTab(activeTab);
-const title = titleLabel
-	? `${titleLabel} | ${owner.name}`
-	: `${owner.name} | Dashboard`;
+const { titleLabel, awayTitle } = getTab(activeTab);
+const title = pageTitle(titleLabel);
 
 const tabImageMap: Record<TabId, string> = {
 	projects: "/og/home.jpg",
@@ -50,6 +48,7 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 	description={description}
 	image={tabImage}
 	url={Astro.url.pathname}
+	awayTitle={awayTitle}
 >
 	<div
 		data-page-surface
@@ -66,7 +65,7 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 
 		<SiteHeader />
 		<SectionTabs activeTab={activeTab} />
-		<h1 class="sr-only">{titleLabel ?? owner.name}</h1>
+		<h1 class="sr-only">{titleLabel || owner.name}</h1>
 
 		<!-- Main Content -->
 		<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -108,6 +107,7 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 		stripTabParams,
 		type TabId,
 	} from "../lib/tabs";
+	import { initProjectSearch } from "../scripts/projectSearch";
 
 	function getTabEl(id: TabId) {
 		return document.getElementById(`${id}-tab`);
@@ -134,6 +134,10 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 
 		const title = getTabEl(tabId)?.dataset.tabTitle;
 		if (title) document.title = title;
+		const away = getTabEl(tabId)?.dataset.tabAway;
+		document
+			.querySelector('meta[name="away-title"]')
+			?.setAttribute("content", away ?? "");
 	}
 
 	/** Switch tabs and put the tab's own URL in the address bar. */
@@ -217,166 +221,8 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 		});
 	}
 
-	// Enhanced search functions
-	function fuzzySearch(text: string, query: string): boolean {
-		if (!query.trim()) return true;
-
-		const textLower = text.toLowerCase();
-		const queryLower = query.toLowerCase();
-
-		// Exact match check
-		if (textLower.includes(queryLower)) return true;
-
-		// Fuzzy match using character sequence
-		let queryIndex = 0;
-		for (
-			let i = 0;
-			i < textLower.length && queryIndex < queryLower.length;
-			i++
-		) {
-			if (textLower[i] === queryLower[queryIndex]) {
-				queryIndex++;
-			}
-		}
-
-		// If we found all characters in sequence, it's a fuzzy match
-		return queryIndex === queryLower.length;
-	}
-
-	function enhancedSearch(
-		text: string,
-		query: string,
-		exactOnly: boolean
-	): boolean {
-		if (!query.trim()) return true;
-
-		const textLower = text.toLowerCase();
-		const queryLower = query.toLowerCase();
-
-		// 1. Exact substring match (highest priority)
-		if (textLower.includes(queryLower)) return true;
-
-		// If exactOnly flag, skip deeper fuzzy logic
-		if (exactOnly) return false;
-
-		// 2. Word boundary match (matches whole words)
-		const words = textLower.split(/\s+/);
-		const queryWords = queryLower.split(/\s+/);
-
-		// Check if all query words are found in text words
-		const allWordsFound = queryWords.every((queryWord) =>
-			words.some((word) => word.includes(queryWord))
-		);
-		if (allWordsFound) return true;
-
-		// 3. Fuzzy match (for typos and partial matches)
-		return fuzzySearch(textLower, queryLower);
-	}
-
-	function normalizeRepoName(value?: string | null): string {
-		if (!value) return "";
-		const cleaned = value
-			.toLowerCase()
-			.trim()
-			.replace(/[?#].*$/, "")
-			.replace(/\.git$/, "")
-			.replace(/\/+$/, "");
-		const parts = cleaned.split("/").filter(Boolean);
-		return parts[parts.length - 1] || "";
-	}
-
-	// Project search and filter functionality (exact matches first, then fuzzy)
-	document.addEventListener("project-search", (e: Event) => {
-		const { term: searchTerm, showLiveOnly, showReleasesOnly, list } = (e as CustomEvent).detail;
-		const query = (searchTerm || "").trim().toLowerCase();
-		const projectCards = Array.from(
-			document.querySelectorAll("[data-project-item-card]")
-		);
-		const exactMatches: HTMLElement[] = [];
-		const fuzzyMatches: HTMLElement[] = [];
-
-		projectCards.forEach((cardEl) => {
-			const card = cardEl as HTMLElement;
-			const title =
-				card.querySelector("[data-project-title]")?.textContent || "";
-			const description =
-				card.querySelector("[data-project-description]")?.textContent || "";
-			const languages = Array.from(
-				card.querySelectorAll("[data-project-language]")
-			).map((l) => l.textContent || "");
-			const topics = Array.from(
-				card.querySelectorAll("[data-project-topic]")
-			).flatMap((t) => [
-				t.getAttribute("data-project-topic") || "",
-				t.textContent || "",
-			]);
-			const fields = [title, description, ...languages, ...topics].map((f) =>
-				f.toLowerCase()
-			);
-			const hasLiveLink =
-				card.querySelector("[data-live-link]") !== null ||
-				card.getAttribute("data-has-live-link") === "true";
-
-			const hasReleases = card.querySelector('[data-has-releases="true"]') !== null;
-
-			// Star list filtering
-			let listFilter = true;
-			if (list && list !== "all-projects") {
-				const repoName = normalizeRepoName(
-					card
-					.querySelector("[data-github-link]")
-					?.getAttribute("data-url")
-				);
-				// @ts-ignore
-				const starLists = window.__STAR_LISTS__ as
-					| { name: string; repositories?: string[] }[]
-					| undefined;
-				const selected = starLists?.find((l) => l.name === list);
-				const repoNames = new Set(
-					(selected?.repositories || [])
-						.map((r) => normalizeRepoName(r))
-						.filter(Boolean)
-				);
-				listFilter = repoName ? repoNames.has(repoName) : false;
-			}
-
-			let isExact = false;
-			let isFuzzy = false;
-			if (!query) {
-				isExact = true; // treat empty query as exact so we skip reordering
-			} else {
-				isExact = fields.some((f) => f.includes(query));
-				if (!isExact) {
-					isFuzzy = fields.some((f) => fuzzySearch(f, query));
-				}
-			}
-
-			const liveFilter = !showLiveOnly || hasLiveLink;
-			const releasesFilter = !showReleasesOnly || hasReleases;
-			const matches = (isExact || isFuzzy) && liveFilter && releasesFilter && listFilter;
-			card.style.display = matches ? "" : "none";
-
-			if (matches) {
-				if (isExact) exactMatches.push(card);
-				else if (isFuzzy) fuzzyMatches.push(card);
-			}
-		});
-
-		document.querySelectorAll<HTMLElement>("[data-project-empty]").forEach((message) => {
-			message.hidden = exactMatches.length + fuzzyMatches.length > 0;
-		});
-
-		// Re-order DOM for non-empty queries: exact first then fuzzy
-		if (query && projectCards.length) {
-			const gridContainer = (projectCards[0] as HTMLElement).parentElement;
-			if (gridContainer) {
-				const frag = document.createDocumentFragment();
-				exactMatches.forEach((card) => frag.appendChild(card));
-				fuzzyMatches.forEach((card) => frag.appendChild(card));
-				gridContainer.appendChild(frag);
-			}
-		}
-	});
+	// Project search and filter functionality lives in src/scripts/projectSearch.ts
+	initProjectSearch();
 
 	// When a starred list is requested from GitHub section
 	document.addEventListener("open-star-list", (e: Event) => {
@@ -393,48 +239,7 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 		}, 80);
 	});
 
-	// Blog search and tag filters combine: a card shows only if it matches both.
-	const blogFilter = { term: "", categories: ["all"] as string[] };
-
-	function applyBlogFilters() {
-		const blogCards = document.querySelectorAll<HTMLElement>("[data-blog-card]");
-		const { term, categories } = blogFilter;
-		let visible = 0;
-
-		blogCards.forEach((card) => {
-			const title = card.querySelector("[data-blog-title]")?.textContent || "";
-			const tags = (card.getAttribute("data-blog-tags") || "")
-				.split(",")
-				.filter(Boolean);
-
-			const searchMatch =
-				enhancedSearch(title, term, false) ||
-				tags.some((t) => enhancedSearch(t, term, false));
-			const tagMatch =
-				categories.includes("all") ||
-				categories.some((cat) => tags.includes(cat));
-
-			const matches = searchMatch && tagMatch;
-			card.style.display = matches ? "" : "none";
-			if (matches) visible++;
-		});
-
-		document.dispatchEvent(
-			new CustomEvent("blog-filter-result", {
-				detail: { visible, total: blogCards.length },
-			})
-		);
-	}
-
-	document.addEventListener("blog-search", (e: Event) => {
-		blogFilter.term = (e as CustomEvent).detail.term;
-		applyBlogFilters();
-	});
-
-	document.addEventListener("blog-category", (e: Event) => {
-		blogFilter.categories = (e as CustomEvent).detail.categories as string[];
-		applyBlogFilters();
-	});
+	// Blog search, topics and layout live in BlogFilters.tsx.
 
 	// Initialize filters and handle link clicks
 	document.addEventListener("astro:page-load", () => {

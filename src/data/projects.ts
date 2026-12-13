@@ -7,6 +7,58 @@ import {
 	writeCache as writeCacheNS,
 } from "../lib/fetchCached";
 import type { Project, RepoRelease } from "@/types";
+import * as curation from "./projectCuration";
+
+/**
+ * Apply src/data/projectCuration.ts: drop hidden repos, mark featured ones as
+ * pinned, tag grouped ones, and return them in display order. That order is
+ * featured (as listed), then the main grid by stars, then each group as listed.
+ * Without a featured list, the GitHub profile pins already on `pinned` lead.
+ */
+function curate(projects: Project[]): Project[] {
+	const norm = (s: string) => s.toLowerCase();
+	const known = new Set(projects.map((p) => p.slug));
+	const warnUnknown = (label: string, slugs: string[]) => {
+		for (const slug of slugs) {
+			if (!known.has(norm(slug))) {
+				console.warn(`projectCuration: ${label} slug "${slug}" matches no repo`);
+			}
+		}
+	};
+	warnUnknown("hidden", curation.hidden);
+	warnUnknown("featured", curation.featured);
+	for (const g of curation.groups) warnUnknown(`group "${g.id}"`, g.projects);
+
+	const hidden = new Set(curation.hidden.map(norm));
+	const featuredRank = new Map(curation.featured.map((s, i) => [norm(s), i]));
+	const groupRank = new Map<string, { id: string; rank: number }>();
+	curation.groups.forEach((g, gi) =>
+		g.projects.forEach((s, i) => {
+			const key = norm(s);
+			if (!groupRank.has(key)) groupRank.set(key, { id: g.id, rank: gi * 10_000 + i });
+		})
+	);
+	const useFeatured = featuredRank.size > 0;
+
+	const visible = projects.filter((p) => !hidden.has(p.slug));
+	for (const p of visible) {
+		if (useFeatured) p.pinned = featuredRank.has(p.slug);
+		p.group = p.pinned ? undefined : groupRank.get(p.slug)?.id;
+	}
+
+	// Lower tier sorts first: 0 featured, 1 main grid, 2 grouped.
+	const tier = (p: Project) => (p.pinned ? 0 : p.group ? 2 : 1);
+	return visible.sort((a, b) => {
+		const ta = tier(a);
+		const tb = tier(b);
+		if (ta !== tb) return ta - tb;
+		if (ta === 0 && useFeatured) {
+			return featuredRank.get(a.slug)! - featuredRank.get(b.slug)!;
+		}
+		if (ta === 2) return groupRank.get(a.slug)!.rank - groupRank.get(b.slug)!.rank;
+		return (b.stars ?? 0) - (a.stars ?? 0);
+	});
+}
 
 
 /**
@@ -349,7 +401,7 @@ async function fetchGithubReleases(project: Project): Promise<RepoRelease[] | nu
 	const repo = project.github_link.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/?$/)?.[1];
 	if (!repo) return null;
 	const data = await fetchJsonCached<any[]>(
-		`https://api.github.com/repos/${repo}/releases?per_page=30`,
+		`https://api.github.com/repos/${repo}/releases?per_page=100`,
 		`releases-${repo}`,
 		{ headers: GH_HEADERS },
 	);
@@ -377,6 +429,31 @@ async function fetchGithubReleases(project: Project): Promise<RepoRelease[] | nu
 		}));
 }
 
+const STATS_API = "https://github-stats.tashif.codes";
+// Stops a bad `next` loop. 50 pages of 10 is 500 releases.
+const MAX_RELEASE_PAGES = 50;
+
+/**
+ * `/repos` embeds only each repo's first page of releases. Follow
+ * `releases_page.next` until it runs out so project pages list every release.
+ * A failed page keeps whatever arrived before it.
+ */
+async function fillReleasePages(repos: any[]): Promise<void> {
+	const paged = repos.filter((repo) => repo?.releases_page?.has_more && repo.releases_page.next);
+	await inBatches(paged, 4, async (repo) => {
+		let next: string | null = repo.releases_page.next;
+		for (let i = 0; next && i < MAX_RELEASE_PAGES; i++) {
+			const page = await fetchJsonCached<any>(
+				`${STATS_API}${next}`,
+				`stats-releases-${next.replace(/[^A-Za-z0-9]+/g, "-")}`,
+			);
+			if (!Array.isArray(page?.releases)) break;
+			repo.releases = [...(repo.releases ?? []), ...page.releases];
+			next = page.releases_page?.next ?? null;
+		}
+	});
+}
+
 async function fetchAllProjects(): Promise<Project[]> {
 	let repos: any[] =
 		(await fetchJsonCached<any[]>(
@@ -396,6 +473,7 @@ async function fetchAllProjects(): Promise<Project[]> {
 	// GitHub so project pages never show the empty terminal shell when a
 	// README actually exists upstream.
 	await fillMissingReadmes(repos, "tashifkhan");
+	await fillReleasePages(repos);
 
 	// Fetch stars from multiple users to support parent repo star counts
 	const starMap = new Map<string, number>();
@@ -578,8 +656,9 @@ async function fetchAllProjects(): Promise<Project[]> {
 
 	// Final pass: any project still missing a README (stats skeleton rows,
 	// stale cache holes, or pinned-only entries that skipped above).
+	const hiddenSlugs = new Set(curation.hidden.map((s) => s.toLowerCase()));
 	await inBatches(
-		repoProjects.filter((p) => !p.readme?.trim()),
+		repoProjects.filter((p) => !p.readme?.trim() && !hiddenSlugs.has(p.slug)),
 		6,
 		async (project) => {
 			const match = project.github_link?.match(
@@ -591,34 +670,21 @@ async function fetchAllProjects(): Promise<Project[]> {
 		}
 	);
 
-	// Sort: pinned first, then by stars desc within pinned; preserve original order otherwise
-	repoProjects.sort((a, b) => {
-		const aPinned = a.pinned ? 1 : 0;
-		const bPinned = b.pinned ? 1 : 0;
-		if (aPinned !== bPinned) return bPinned - aPinned;
-		// If both pinned or both not pinned, sort by stars descending
-        const starsA = a.stars ?? 0;
-        const starsB = b.stars ?? 0;
-        if (starsA !== starsB) return starsB - starsA;
+	const visibleProjects = curate(repoProjects).filter((p) => {
+        // Featured and grouped repos were listed on purpose, forks included
+        if (p.pinned || p.group) return true;
 
-		return 0; 
-	});
-
-	const visibleProjects = repoProjects.filter((p) => {
-        // Always show pinned projects
-        if (p.pinned) return true;
-        
         // Show if it's one of the special mapped forks
         if (FORK_MAPPINGS[p.slug] || FORK_MAPPINGS[p.title.toLowerCase()]) return true;
-        
+
         // Show if it is NOT a fork (source repo)
         return !p.isFork;
     });
 	await inBatches(visibleProjects, 4, async (project) => {
 		project.hasReleases = await hasPublishedRelease(project);
-		// The stats API returns releases, but a cold or timed-out response can
-		// still ship `releases: []`. Fill those from GitHub, only for repos whose
-		// feed lists something.
+		// The stats API returns every release, but a cold or timed-out response
+		// can still ship `releases: []`. Fill those from GitHub, only for repos
+		// whose feed lists something.
 		if (project.hasReleases && !project.releases?.length) {
 			const releases = await fetchGithubReleases(project);
 			if (releases) {
