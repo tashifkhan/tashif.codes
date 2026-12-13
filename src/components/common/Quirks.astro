@@ -1,0 +1,488 @@
+---
+/*
+ * The small jokes, shared with git.taf.sh and taf.sh:
+ *   - the tab title pouts while you're on another tab
+ *   - typing "meow" anywhere outside a field, or tapping a cat three
+ *     times quickly, makes the pixel cat peek up
+ *   - any [data-meow] element pops a "meow!" where you clicked
+ *   - any [data-kaomoji] element rolls a new face when clicked
+ *   - ↑↑↓↓←→←→BA, or holding ember down, rains kaomoji, cats and embers
+ *   - a hello in the dev tools console
+ *   - ember, the flame from git.taf.sh, sits bottom-right and talks when
+ *     clicked. Five quick clicks overheat it, a minute idle puts it to
+ *     sleep, and "send ember to bed" hides it for good on this browser.
+ * Everything that moves checks motionReduced() first. Listeners sit on
+ * document. ClientRouter replaces <body>, so ember remounts after each swap.
+ */
+---
+
+<script>
+	const motionReduced = () =>
+		document.documentElement.hasAttribute("data-reduce-motion") ||
+		matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	const CAT = "/cat.svg";
+	const EMBER = "/ember.svg";
+	const BED_KEY = "tc-ember-bed";
+	const EMBER_LINES = [
+		"hi, i'm ember. i keep the blog warm (˶ᵔ ᵕ ᵔ˶)",
+		"i moved in from git.taf.sh. the cats said it was fine",
+		"psst, the dock bottom-left changes the whole look",
+		"the cats are on the connect tab. go say hi",
+		...(matchMedia("(pointer: coarse)").matches
+			? ["tap a cat three times. i dare you", "hold me down for a surprise (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧"]
+			: ["type meow. i dare you", "↑ ↑ ↓ ↓ ← → ← → b a"]),
+		"the studio is at taf.sh. i commute",
+		"self-hosted in delhi, served warm ( ˘▽˘)っ♨",
+	];
+	const FACES = ["(˶ᵔ ᵕ ᵔ˶)", "(˶˃ ᵕ ˂˶)", "(•̀ᴗ•́)و", "(っ˘ω˘ς)", "( ˘▽˘)っ♨", "(ง •̀_•́)ง", "ʕ•ᴥ•ʔ", "(=^･ω･^=)", "(⌐■_■)", "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "(╥﹏╥)", "(・_・;)"];
+	const MEOWS = ["meow!", "mrrp?", "nya~", "prrrr", "meow meow", "=^･ω･^=", "mew"];
+	const PEEKS = [
+		"you called? =^･ω･^=",
+		"i review every pull request. i approve none",
+		"the blog cat. i proofread nothing",
+		"shipping on friday? bold (⌐■_■)",
+		"the rest of us are on the connect tab",
+		"ok back to my nap (っ˘ω˘ς)",
+	];
+	const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+	const typing = (target: EventTarget | null) =>
+		target instanceof Element && !!target.closest("input, textarea, select, [contenteditable]");
+
+	/* ── the tab pouts while you're away ── */
+	let title = document.title;
+	let welcome = 0;
+	document.addEventListener("visibilitychange", () => {
+		if (document.hidden) {
+			clearTimeout(welcome);
+			title = document.title;
+			document.title = "(｡•́︿•̀｡) come back";
+		} else {
+			document.title = "(˶ᵔ ᵕ ᵔ˶) welcome back";
+			welcome = window.setTimeout(() => (document.title = title), 1400);
+		}
+	});
+
+	/* ── clicks: meow pops and kaomoji rolls ── */
+	let catTaps: number[] = [];
+	document.addEventListener("click", (event) => {
+		const target = event.target as Element;
+		const cat = target.closest<HTMLElement>("[data-meow]");
+		if (cat) {
+			const now = Date.now();
+			catTaps = [...catTaps.filter((t) => now - t < 1500), now];
+			if (catTaps.length >= 3) {
+				catTaps = [];
+				peek();
+			}
+			const box = cat.getBoundingClientRect();
+			const pop = document.createElement("span");
+			pop.className = "q-meow";
+			pop.setAttribute("aria-hidden", "true");
+			pop.textContent = pick(MEOWS);
+			pop.style.left = `${event.clientX || box.left + box.width / 2}px`;
+			pop.style.top = `${event.clientY || box.top}px`;
+			document.body.append(pop);
+			setTimeout(() => pop.remove(), 950);
+		}
+		const kao = target.closest<HTMLElement>("[data-kaomoji]");
+		if (kao) {
+			const now = kao.textContent?.trim();
+			kao.textContent = pick(FACES.filter((face) => face !== now));
+		}
+	});
+
+	/* ── typing "meow" or the Konami code ── */
+	const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+	let konami = 0;
+	let typed = "";
+	document.addEventListener("keydown", (event) => {
+		if (typing(event.target) || event.metaKey || event.ctrlKey || event.altKey) return;
+		const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+
+		konami = key === KONAMI[konami] ? konami + 1 : key === KONAMI[0] ? 1 : 0;
+		if (konami === KONAMI.length) {
+			konami = 0;
+			rain();
+		}
+
+		if (key.length === 1) {
+			typed = (typed + key).slice(-4);
+			if (typed === "meow") {
+				typed = "";
+				peek();
+			}
+		}
+	});
+
+	let peeking: HTMLElement | null = null;
+	function peek() {
+		if (peeking?.isConnected) return;
+		// One speech bubble at a time: ember hushes while the cat talks.
+		const emberBubble = document.querySelector<HTMLElement>(".q-ember__bubble");
+		if (emberBubble) emberBubble.hidden = true;
+		const box = document.createElement("div");
+		box.className = "q-peek";
+		box.setAttribute("role", "status");
+		box.innerHTML = `<span class="q-peek__line"></span><img src="${CAT}" width="72" height="72" alt="" data-meow />`;
+		box.querySelector(".q-peek__line")!.textContent = pick(PEEKS);
+		document.body.append(box);
+		peeking = box;
+		requestAnimationFrame(() => box.classList.add("is-up"));
+		setTimeout(() => {
+			box.classList.remove("is-up");
+			setTimeout(() => {
+				box.remove();
+				peeking = null;
+			}, motionReduced() ? 0 : 500);
+		}, 3600);
+	}
+
+	function rain() {
+		if (motionReduced()) {
+			toast("(⌐■_■) cheat mode on. it does nothing, but you found it");
+			return;
+		}
+		const sky = document.createElement("div");
+		sky.className = "q-rain";
+		sky.setAttribute("aria-hidden", "true");
+		for (let i = 0; i < 44; i++) {
+			const drop = i % 3 === 0 ? document.createElement("img") : document.createElement("span");
+			if (drop instanceof HTMLImageElement) {
+				drop.src = i % 2 ? EMBER : CAT;
+				drop.alt = "";
+			} else drop.textContent = FACES[i % FACES.length];
+			drop.style.left = `${Math.random() * 100}vw`;
+			drop.style.animationDuration = `${1.8 + Math.random() * 2.2}s`;
+			drop.style.animationDelay = `${Math.random() * 1.2}s`;
+			sky.append(drop);
+		}
+		document.body.append(sky);
+		setTimeout(() => sky.remove(), 5600);
+	}
+
+	function toast(text: string) {
+		const node = document.createElement("div");
+		node.className = "q-toast";
+		node.setAttribute("role", "status");
+		node.textContent = text;
+		document.body.append(node);
+		setTimeout(() => node.remove(), 3200);
+	}
+
+	/* ── ember in the corner ── */
+	function mountEmber() {
+		let bed: string | null = null;
+		try { bed = localStorage.getItem(BED_KEY); } catch {}
+		if (bed === "1" || document.querySelector(".q-ember")) return;
+
+		const wrap = document.createElement("div");
+		wrap.className = "q-ember";
+		wrap.innerHTML = `
+			<div class="q-ember__bubble" role="status" hidden>
+				<span class="q-ember__line"></span>
+				<button type="button" class="q-ember__bed">send ember to bed</button>
+			</div>
+			<button type="button" class="q-ember__sprite" aria-label="Talk to ember, the site's flame">
+				<img src="${EMBER}" width="40" height="44" alt="" />
+				<span class="q-ember__zzz" aria-hidden="true">z<i>z</i><b>z</b></span>
+			</button>`;
+		document.body.append(wrap);
+
+		const bubble = wrap.querySelector<HTMLElement>(".q-ember__bubble")!;
+		const line = wrap.querySelector<HTMLElement>(".q-ember__line")!;
+		let index = Math.floor(Math.random() * EMBER_LINES.length);
+		let hide = 0;
+		let clicks: number[] = [];
+
+		const say = (text: string, ms = 6000) => {
+			line.textContent = text;
+			bubble.hidden = false;
+			clearTimeout(hide);
+			hide = window.setTimeout(() => (bubble.hidden = true), ms);
+		};
+		const hop = (name = "is-poked") => {
+			if (motionReduced()) return;
+			wrap.classList.remove(name);
+			void wrap.offsetWidth;
+			wrap.classList.add(name);
+		};
+
+		const sprite = wrap.querySelector<HTMLElement>(".q-ember__sprite")!;
+		/* Holding ember down is the touch-screen Konami code. */
+		let press = 0;
+		let held = false;
+		sprite.addEventListener("pointerdown", () => {
+			held = false;
+			press = window.setTimeout(() => {
+				held = true;
+				say("wheee (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", 3000);
+				rain();
+			}, 600);
+		});
+		for (const type of ["pointerup", "pointerleave", "pointercancel"]) sprite.addEventListener(type, () => clearTimeout(press));
+		sprite.addEventListener("contextmenu", (event) => event.preventDefault());
+
+		sprite.addEventListener("click", () => {
+			if (held) {
+				held = false;
+				return;
+			}
+			const now = Date.now();
+			clicks = [...clicks.filter((t) => now - t < 2200), now];
+			if (wrap.classList.contains("is-asleep")) {
+				wrap.classList.remove("is-asleep");
+				say("huh? i wasn't sleeping. i was compiling (・_・;)");
+			} else if (clicks.length >= 5) {
+				clicks = [];
+				hop("is-hot");
+				say("ok ok i'm on fire. literally. please stop (ง •̀_•́)ง");
+				return;
+			} else {
+				index = (index + 1) % EMBER_LINES.length;
+				say(EMBER_LINES[index]);
+			}
+			hop();
+		});
+
+		wrap.querySelector(".q-ember__bed")!.addEventListener("click", () => {
+			try { localStorage.setItem(BED_KEY, "1"); } catch {}
+			say("ok, night night (っ˘ω˘ς) clear site data to wake me", 1800);
+			setTimeout(() => wrap.remove(), 1800);
+		});
+	}
+
+	/* A minute without input and ember dozes off. */
+	let idle = 0;
+	const awake = () => {
+		clearTimeout(idle);
+		idle = window.setTimeout(() => {
+			const ember = document.querySelector(".q-ember");
+			if (ember && ember.querySelector<HTMLElement>(".q-ember__bubble")?.hidden) ember.classList.add("is-asleep");
+		}, 60_000);
+	};
+	for (const type of ["pointermove", "keydown", "scroll", "touchstart"]) addEventListener(type, awake, { passive: true });
+	awake();
+	mountEmber();
+	document.addEventListener("astro:after-swap", mountEmber);
+
+	/* ── looping cat videos only play when motion is welcome ── */
+	function loops() {
+		document.querySelectorAll<HTMLVideoElement>("video[data-loop]").forEach((video) => {
+			if (motionReduced()) video.pause();
+			else video.play().catch(() => {});
+		});
+	}
+	loops();
+	document.addEventListener("astro:page-load", loops);
+
+	/* ── copying text gets a thank-you, once per visit ── */
+	let thanked = false;
+	document.addEventListener("copy", (event) => {
+		if (thanked || typing(event.target)) return;
+		thanked = true;
+		toast("copied. cite me, i'm cheap (˶ᵔ ᵕ ᵔ˶)");
+	});
+
+	/* ── hello, view-source enjoyer ── */
+	console.log(
+		`%c /\\_/\\ \n( o.o )  tashif.codes\n > ^ <   notes, projects, cats\n\n%chi, fellow dev tools enjoyer.\nif you're reading this, we'd probably get along: me@taf.sh\nthe studio: https://taf.sh\npsst, type "meow" on the page.`,
+		"font: 12px/1.3 ui-monospace, Menlo, monospace; color: #e8703a",
+		"font: 12px/1.5 ui-monospace, Menlo, monospace",
+	);
+</script>
+
+<style is:global>
+	.q-meow {
+		position: fixed;
+		z-index: 95;
+		translate: -50% -110%;
+		pointer-events: none;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--card);
+		padding: 0.15rem 0.6rem;
+		color: var(--foreground);
+		font: 500 0.75rem/1.4 var(--font-mono);
+		white-space: nowrap;
+		animation: q-meow 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+	}
+	@keyframes q-meow {
+		from { opacity: 0; transform: translateY(6px) scale(0.85); }
+		20% { opacity: 1; transform: none; }
+		to { opacity: 0; transform: translateY(-22px); }
+	}
+
+	.q-peek {
+		position: fixed;
+		/* Left of ember in the corner. */
+		right: clamp(4.5rem, 8vw, 6.5rem);
+		bottom: 0;
+		z-index: 95;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.4rem;
+		translate: 0 110%;
+		transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+	}
+	.q-peek.is-up { translate: 0 18%; }
+	.q-peek img { image-rendering: pixelated; cursor: pointer; }
+	.q-peek__line {
+		max-width: 15rem;
+		border: 1px solid var(--border);
+		border-radius: 0.6rem;
+		background: var(--card);
+		padding: 0.4rem 0.7rem;
+		color: var(--foreground);
+		font: 0.75rem/1.45 var(--font-mono);
+	}
+
+	.q-rain {
+		position: fixed;
+		inset: 0;
+		z-index: 95;
+		overflow: hidden;
+		pointer-events: none;
+	}
+	.q-rain > * {
+		position: absolute;
+		top: -3rem;
+		color: var(--primary);
+		font: 1.1rem var(--font-mono);
+		white-space: nowrap;
+		animation: q-fall linear both;
+	}
+	.q-rain > img { width: 36px; height: 36px; image-rendering: pixelated; }
+	/* Cats tumble; faces only sway, so they stay readable. */
+	.q-rain > img { animation-name: q-tumble; }
+	@keyframes q-fall {
+		25% { rotate: -8deg; }
+		75% { rotate: 8deg; }
+		to { transform: translateY(calc(100vh + 6rem)); }
+	}
+	@keyframes q-tumble {
+		to { transform: translateY(calc(100vh + 6rem)) rotate(200deg); }
+	}
+
+	.q-toast {
+		position: fixed;
+		left: 50%;
+		bottom: 1.5rem;
+		z-index: 95;
+		translate: -50% 0;
+		max-width: calc(100vw - 2rem);
+		border: 1px solid var(--border);
+		border-radius: 0.6rem;
+		background: var(--card);
+		padding: 0.55rem 0.9rem;
+		color: var(--foreground);
+		font: 0.8125rem/1.4 var(--font-mono);
+	}
+
+
+	.q-ember {
+		position: fixed;
+		right: 1.75rem;
+		/* Above the back-to-top button in the corner. */
+		bottom: 5.25rem;
+		z-index: 70;
+		display: grid;
+		justify-items: end;
+		gap: 0.5rem;
+		pointer-events: none;
+	}
+	.q-ember__sprite {
+		all: unset;
+		position: relative;
+		pointer-events: auto;
+		cursor: pointer;
+		transition: translate 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+	.q-ember__sprite img {
+		display: block;
+		width: 40px;
+		height: auto;
+		image-rendering: pixelated;
+		-webkit-touch-callout: none;
+		user-select: none;
+		pointer-events: none;
+	}
+	.q-ember__sprite { touch-action: manipulation; }
+	.q-ember__sprite:hover { translate: 0 -4px; }
+	.q-ember__sprite:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+	.q-ember.is-poked .q-ember__sprite img { animation: q-hop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1); }
+	.q-ember.is-hot .q-ember__sprite img { animation: q-hot 0.7s ease-in-out; }
+	.q-ember.is-asleep .q-ember__sprite img { filter: saturate(0.4) brightness(0.85); }
+	.q-ember__zzz {
+		position: absolute;
+		top: -0.9rem;
+		left: -0.4rem;
+		display: none;
+		color: var(--muted-foreground);
+		font: 600 0.7rem var(--font-mono);
+	}
+	.q-ember__zzz i, .q-ember__zzz b { font-style: normal; font-weight: inherit; }
+	.q-ember__zzz i { font-size: 0.85rem; margin-left: 1px; }
+	.q-ember__zzz b { font-size: 1rem; margin-left: 1px; }
+	.q-ember.is-asleep .q-ember__zzz { display: block; animation: q-zzz 2.4s ease-in-out infinite; }
+	.q-ember__bubble {
+		pointer-events: auto;
+		max-width: 15rem;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem 0.75rem 0.2rem 0.75rem;
+		background: var(--card);
+		padding: 0.55rem 0.75rem;
+		color: var(--foreground);
+		font: 0.78rem/1.45 var(--font-mono);
+		box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.45);
+		transition: opacity 0.2s ease, translate 0.2s ease;
+	}
+	.q-ember__bubble[hidden] { display: block; opacity: 0; translate: 0 6px; pointer-events: none; }
+	.q-ember__bed {
+		all: unset;
+		display: block;
+		margin-top: 0.35rem;
+		color: var(--muted-foreground);
+		font-size: 0.7rem;
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	.q-ember__bed:hover { color: var(--primary); }
+	@keyframes q-hop {
+		0% { translate: 0 0; scale: 1 1; }
+		30% { translate: 0 -10px; scale: 0.92 1.1; }
+		60% { translate: 0 0; scale: 1.08 0.9; }
+		100% { translate: 0 0; scale: 1 1; }
+	}
+	@keyframes q-hot {
+		0%, 100% { rotate: 0deg; scale: 1; filter: none; }
+		20%, 60% { rotate: -9deg; scale: 1.25; filter: hue-rotate(-25deg) saturate(1.8); }
+		40%, 80% { rotate: 9deg; scale: 1.3; filter: hue-rotate(-25deg) saturate(1.8); }
+	}
+	@keyframes q-zzz {
+		0%, 100% { opacity: 0.4; translate: 0 0; }
+		50% { opacity: 1; translate: -2px -4px; }
+	}
+	/* Smaller on phones, so it doesn't crowd the thumb corner. */
+	@media (max-width: 767.98px) {
+		.q-ember__sprite img { width: 32px; }
+		.q-ember__bubble { max-width: 13rem; }
+	}
+	@media print { .q-ember { display: none; } }
+
+	[data-meow],
+	[data-kaomoji] { cursor: pointer; user-select: none; }
+
+	@media (prefers-reduced-motion: reduce) {
+		.q-meow { animation: none; opacity: 1; }
+		.q-peek { transition: none; }
+		:is(.q-ember__sprite, .q-ember__bubble) { transition: none; }
+		.q-ember__zzz { animation: none !important; }
+	}
+	:root[data-reduce-motion] .q-meow { animation: none; opacity: 1; }
+	:root[data-reduce-motion] .q-peek { transition: none; }
+	:root[data-reduce-motion] :is(.q-ember__sprite, .q-ember__bubble) { transition: none; }
+	:root[data-reduce-motion] .q-ember__zzz { animation: none !important; }
+</style>
