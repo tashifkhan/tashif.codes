@@ -22,13 +22,15 @@ export interface TabDef {
 	href: string;
 	/** Tab button text */
 	label: string;
-	/** Document title suffix — "<titleLabel> | <owner>". Empty = home title. */
+	/** Away title for this tab. Defaults to AWAY_TITLE. */
+	awayTitle?: string;
+	/** Document title is "<titleLabel> | tashif.codes". Empty means the home title, "tashif.codes". */
 	titleLabel: string;
 }
 
 export const TABS: readonly TabDef[] = [
 	{ id: "projects", href: "/", label: "Projects", titleLabel: "" },
-	{ id: "resume", href: "/resume", label: "About", titleLabel: "Resume" },
+	{ id: "resume", href: "/resume", label: "About", titleLabel: "Resume", awayTitle: "hire me 🥹👉👈" },
 	{ id: "blog", href: "/blog", label: "Blog", titleLabel: "Blog" },
 	{ id: "github", href: "/github", label: "GitHub", titleLabel: "GitHub" },
 	{
@@ -37,7 +39,7 @@ export const TABS: readonly TabDef[] = [
 		label: "LeetCode",
 		titleLabel: "LeetCode",
 	},
-	{ id: "community", href: "/connect", label: "Connect", titleLabel: "Connect" },
+	{ id: "community", href: "/connect", label: "Connect", titleLabel: "Contact" },
 ];
 
 export const TAB_IDS: readonly TabId[] = TABS.map((t) => t.id);
@@ -94,3 +96,14 @@ export function stripTabParams(search: string): string {
 	const rest = params.toString();
 	return rest ? `?${rest}` : "";
 }
+
+/** Every page title ends in the site name. The home page is the bare domain. */
+export const pageTitle = (label?: string) =>
+	label ? `${label} | tashif.codes` : "tashif.codes";
+
+/**
+ * Shown in the tab while the visitor is on another tab, followed by the real
+ * title so hovering the tab still names the page. Only set on a
+ * visibilitychange, never on load, so crawlers only ever read the real title.
+ */
+export const AWAY_TITLE = "(｡•́︿•̀｡) come back";

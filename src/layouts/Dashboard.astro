@@ -18,7 +18,7 @@ import Resume from "../components/resume/Resume.astro";
 import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
 import { owner } from "../data/profile";
-import { getTab, type TabId } from "../lib/tabs";
+import { getTab, pageTitle, type TabId } from "../lib/tabs";
 import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE } from "../lib/seo";
 
 interface Props {
@@ -29,10 +29,8 @@ interface Props {
 const { activeTab = "projects", description = DEFAULT_DESCRIPTION } =
 	Astro.props;
 
-const { titleLabel } = getTab(activeTab);
-const title = titleLabel
-	? `${titleLabel} | ${owner.name}`
-	: `${owner.name} | Dashboard`;
+const { titleLabel, awayTitle } = getTab(activeTab);
+const title = pageTitle(titleLabel);
 
 const tabImageMap: Record<TabId, string> = {
 	projects: "/og/home.jpg",
@@ -50,6 +48,7 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 	description={description}
 	image={tabImage}
 	url={Astro.url.pathname}
+	awayTitle={awayTitle}
 >
 	<div
 		data-page-surface
@@ -66,7 +65,7 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 
 		<SiteHeader />
 		<SectionTabs activeTab={activeTab} />
-		<h1 class="sr-only">{titleLabel ?? owner.name}</h1>
+		<h1 class="sr-only">{titleLabel || owner.name}</h1>
 
 		<!-- Main Content -->
 		<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -135,6 +134,10 @@ const tabImage = tabImageMap[activeTab] ?? DEFAULT_OG_IMAGE;
 
 		const title = getTabEl(tabId)?.dataset.tabTitle;
 		if (title) document.title = title;
+		const away = getTabEl(tabId)?.dataset.tabAway;
+		document
+			.querySelector('meta[name="away-title"]')
+			?.setAttribute("content", away ?? "");
 	}
 
 	/** Switch tabs and put the tab's own URL in the address bar. */

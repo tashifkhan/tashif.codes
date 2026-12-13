@@ -95,12 +95,13 @@ const activeTab = landing ? view : "readme";
 
 const title =
 	view === "readme" && landing
-		? `${project.title} README | Projects | Tashif Ahmad Khan`
-		: `${project.title} | Projects | Tashif Ahmad Khan`;
+		? `${project.title} README | tashif.codes`
+		: `${project.title} | tashif.codes`;
 ---
 
 <PageShell
 	title={title}
+	awayTitle={`${project.title} misses you`}
 	description={description || undefined}
 	url={pageUrl}
 	image={`/og/projects/${project.slug}.jpg`}

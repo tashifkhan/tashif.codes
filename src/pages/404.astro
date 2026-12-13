@@ -18,7 +18,7 @@ const quickLinks = [
 ];
 ---
 
-<Layout title="404 — Page Not Found | Tashif Ahmad Khan" noindex>
+<Layout title="404 | tashif.codes" noindex>
 	<main
 		data-page-surface
 		class="relative min-h-screen bg-background text-foreground font-sans overflow-hidden"
@@ -239,8 +239,6 @@ const quickLinks = [
 			set("error-title", view.heading);
 			set("error-message", view.message);
 
-			document.title =
-				view.heading + " — 404 | Tashif Ahmad Khan";
 
 			const back = document.getElementById("go-back-btn");
 			if (back) {
