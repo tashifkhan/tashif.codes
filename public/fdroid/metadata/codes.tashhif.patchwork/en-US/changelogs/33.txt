@@ -1,0 +1,6 @@
+* Jira boards have an assistant you can type or talk to.
+* After applying, the assistant can open every changed issue in turn, with previous and next buttons on the issue page.
+* The Jira issue page has a subtask section with a progress bar.
+* Make an issue a subtask of another from its page or from the board's Move sheet, and turn a subtask back into its own issue.
+* Import Slack Lists as tasks.
+* On Android, pressing back on the main Tasks screen closes the app every time.
