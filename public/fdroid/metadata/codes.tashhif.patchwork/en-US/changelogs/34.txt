@@ -1,0 +1,5 @@
+* Send a photo to the board assistant.
+* Custom instructions for the board assistant.
+* Tap a change in the assistant's plan to see all of it: every field a new issue gets, its full description and sub-tasks, and each issue's value before and after.
+* The board assistant is a proper chat.
+* While you talk to the assistant, five bars follow your voice smoothly instead of the old jumpy waveform.
