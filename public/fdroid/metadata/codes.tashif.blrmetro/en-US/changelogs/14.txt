@@ -1,0 +1,1 @@
+* On Android 14 and later, swipe back from Appearance to preview Settings behind it.

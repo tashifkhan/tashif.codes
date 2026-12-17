@@ -1,0 +1,1 @@
+* On Android 14 and later, swipe back from Look and feel to preview Settings behind it.
