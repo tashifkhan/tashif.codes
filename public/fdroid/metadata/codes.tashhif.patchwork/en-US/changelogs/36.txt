@@ -1,0 +1,6 @@
+* Ask AI about your to-dos.
+* On Android, pick the shape and size of the floating + buttons under Settings > Appearance > Floating buttons.
+* The Boards list has a + button for a new board, card or issue.
+* On every board, a + button holds New issue or New card and Add column.
+* On Tasks, the mic button and the brain dump icon fold into the one + button.
+* AI is marked with one four-point spark everywhere in the app, in place of the cluster of sparkles.
