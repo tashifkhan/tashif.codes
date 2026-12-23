@@ -1,0 +1,6 @@
+* Nextcloud Deck boards get their own assistant.
+* The assistants can look things up before they answer.
+* Attach to-dos, lists, GitHub issues, issues or cards to a message.
+* The to-do assistant can set start dates and repeats, add and rename lists, and close or reopen GitHub issues.
+* Each assistant has its own custom instructions.
+* The assistants send a short summary of your to-dos or board and fetch the rest on demand, so a large board no longer gets cut off at 150 issues.
