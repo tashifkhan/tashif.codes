@@ -1,0 +1,8 @@
+* Merchant rules are now Smart rules.
+* One merchant can hold several plans.
+* Tap a rule to edit it, turn it off, or move it.
+* Billi asks before a rule changes payments you already have, and shows which ones.
+* Open any payment and tap Make a rule to start from it.
+* On statement imports, your rules now win over the category the AI guessed.
+* Renaming a merchant with a rule keeps its confirmed subscription.
+* Tap the icon on a payment or a subscription to change it.
