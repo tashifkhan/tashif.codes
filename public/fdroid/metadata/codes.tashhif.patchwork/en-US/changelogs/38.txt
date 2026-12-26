@@ -1,0 +1,5 @@
+* Assistants keep working when you leave the chat.
+* On Android, a notification shows the assistant's progress while Patchwork is closed.
+* Assistant history. Every request, reply, look-up and change is kept on this device, with whether it was applied.
+* Stop a request while the assistant is thinking.
+* A failed voice request or spoken brain dump can be sent again without recording it again.
