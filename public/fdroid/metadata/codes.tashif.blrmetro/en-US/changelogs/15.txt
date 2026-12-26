@@ -1,0 +1,7 @@
+* The Android download is about a quarter of its old size.
+* Trips you've planned open offline.
+* Fares and notices that couldn't be refreshed are marked as saved copies, with the time they were saved.
+* Reversing a trip or changing a station no longer shows the old trip's fare while the new one loads.
+* BTM Layout, SG Palya and NS Palya-JP Nagar keep their capital letters.
+* The station picker opens faster, and the app redraws less as you use it.
+* The website opens faster.
