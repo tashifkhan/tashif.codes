@@ -1,0 +1,5 @@
+* Syncing downloads only the lists that changed since the last time, on servers that say so.
+* Editing, ticking or reordering a to-do sends fewer requests, so reordering a long list finishes sooner.
+* Long lists show their first rows before the rest are ready.
+* Completed shows 50 to-dos at a time, with a button for more.
+* The Tasks, New to-do, to-do, New issue and Calendar screens and the floating tab bar do less work each time something changes.
