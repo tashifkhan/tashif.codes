@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798287600000,
+    "timestamp": 1798287971000,
     "version": 20002,
     "name": "Tashif Codes",
     "icon": "icon.png",
@@ -77,7 +77,7 @@
         "Internet"
       ],
       "changelog": "https://github.com/tashifkhan/delhi-metro/releases",
-      "suggestedVersionCode": "382",
+      "suggestedVersionCode": "392",
       "description": "Delhi NCR Metro plans trips across the Delhi Metro and the Noida Metro Aqua Line in one app. The two operators do not share tickets, so a trip that crosses between them shows the walk at Sector 52 and 51 and a separate fare for each.\n\nPlan a trip\n\n* Shortest route and fewest changes, side by side, with time, fare, every station and where to change\n* Weekday and weekend fares, and first and last train times\n* Cross-network trips with a walk leg and split fares\n* Book tickets on WhatsApp from a journey, one step per operator\n* Your planned journeys stay available offline\n\nStations and lines\n\n* Station search by name or code\n* Station pages with gates, lifts, platforms, facilities, parking and nearby places\n* Lines with ordered stations and interchange badges\n\nMap and alerts\n\n* A network map drawn from station coordinates, with pan, pinch zoom and station search\n* The official DMRC and NMRC maps, with save to gallery\n* Service alerts from both operators\n* Lines, stations and alerts stay readable when the network drops\n\nAppearance\n\n* Material You colours, fixed palettes, dark mode and AMOLED black\n* High contrast, haptics, and slide, fade or no page animations\n\nWhy it asks for permissions\n\n* Network, to fetch routes, fares and alerts\n* Photos, to save a network map to your gallery\n\nThe same app runs in a browser at https://ncr-metro.tashif.codes. It is not an official DMRC or NMRC app.\n",
       "issueTracker": "https://github.com/tashifkhan/delhi-metro/issues",
       "license": "MIT",
@@ -87,7 +87,7 @@
       "webSite": "https://tashif.codes/projects/delhi-metro",
       "added": 1794159405000,
       "packageName": "codes.tashif.delhimetro",
-      "lastUpdated": 1797550761000,
+      "lastUpdated": 1798287966000,
       "localized": {
         "en-US": {
           "featureGraphic": "featureGraphic_FLIOFS4CVVL_IZVKPAo-CNFfyRw9dNLXTAkoqiy108k=.jpg",
@@ -103,7 +103,7 @@
             "2611-08.jpg"
           ],
           "video": "https://taf.sh/media/delhi-metro/cuts/phone.mp4",
-          "whatsNew": "Production Android APKs built with EAS for arm64-v8a and armeabi-v7a.\n\n* On Android 14 and later, swipe back from Settings to preview Plan behind it.\n"
+          "whatsNew": "Production Android APKs built with EAS for arm64-v8a and armeabi-v7a.\n\n* When current line status can't be fetched, Plan, Network and Alerts say so and show when it was last known.\n* Delhi trips show the platform and the train's direction again, and a trip with a change shows the right arrival time.\n* Fares, station pages and alerts that couldn't be refreshed are marked as saved copies, with the time they were saved.\n"
         }
       }
     },
@@ -4470,6 +4470,132 @@
       }
     ],
     "codes.tashif.delhimetro": [
+      {
+        "added": 1798287965000,
+        "apkName": "codes.tashif.delhimetro_392.apk",
+        "hash": "cef134dff7d4d437aa5a89d257f6c67af83496f59febb3df9d389b461f257f68",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "codes.tashif.delhimetro",
+        "sig": "e279fc012c64a59157be7ad09db800a1",
+        "signer": "9533c97fae5bc77cdcc412b23957e12669d5515c6181e4f04fbc5e78a2f22933",
+        "size": 15497715,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_FINE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "codes.tashif.delhimetro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 392,
+        "versionName": "1.12.0"
+      },
+      {
+        "added": 1798287966000,
+        "apkName": "codes.tashif.delhimetro_391.apk",
+        "hash": "d23778b4b167d6191dbaa7cb7c7074bab0a725ed4e32ae9ec270032b1c6e6a65",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "armeabi-v7a"
+        ],
+        "packageName": "codes.tashif.delhimetro",
+        "sig": "e279fc012c64a59157be7ad09db800a1",
+        "signer": "9533c97fae5bc77cdcc412b23957e12669d5515c6181e4f04fbc5e78a2f22933",
+        "size": 14610355,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.ACCESS_COARSE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.ACCESS_FINE_LOCATION",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            32
+          ],
+          [
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "codes.tashif.delhimetro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 391,
+        "versionName": "1.12.0"
+      },
       {
         "added": 1797550761000,
         "apkName": "codes.tashif.delhimetro_382.apk",
