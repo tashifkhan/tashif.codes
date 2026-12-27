@@ -5,6 +5,7 @@ import {
 	AnimatePresence,
 	MotionGlobalConfig,
 	motion,
+	useDragControls,
 	useReducedMotion,
 } from "motion/react";
 import {
@@ -15,6 +16,7 @@ import {
 	Turtle,
 	Vibrate,
 	VibrateOff,
+	X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,7 +36,13 @@ import {
 	SKIN_COLORS_KEY,
 	SKIN_KEY,
 	SKIN_STYLES,
+	groupsOf,
+	shownColor,
+	styleOf,
+	type Mode,
+	type SkinColor,
 	type SkinId,
+	type SkinStyle,
 } from "@/lib/skins";
 
 type ThemeMode = "light" | "dark" | "system";
@@ -53,8 +61,10 @@ const MODES = [
 	{ value: "system", label: "System", icon: Monitor },
 ] as const;
 
-const styleOf = (skin: Skin) =>
-	SKIN_STYLES.find((style) => style.id === skin) ?? SKIN_STYLES[0];
+/** Phones get a bottom sheet instead of the corner panel. */
+const PHONE = "(max-width: 639px)";
+/** The styles on show before the reader asks for all of them. */
+const FEATURED = 5;
 
 function readMode(): ThemeMode {
 	if (typeof window === "undefined") return "system";
@@ -211,6 +221,13 @@ export default function SettingsDock() {
 	const [systemReduce, setSystemReduce] = useState(false);
 	const [expanded, setExpanded] = useState(true);
 	const [visible, setVisible] = useState(true);
+	const [phone, setPhone] = useState(false);
+	const [dark, setDark] = useState(false);
+	// The panel that opens itself on arrival stays short. Opened by hand, it
+	// shows every style.
+	const [showAll, setShowAll] = useState(false);
+	const sheetDrag = useDragControls();
+	const openButton = useRef<HTMLButtonElement | null>(null);
 	const idleTimer = useRef<number | null>(null);
 	const prefersReduced = useReducedMotion() || reduceOn;
 
@@ -223,6 +240,7 @@ export default function SettingsDock() {
 	useEffect(() => {
 		const sync = () => {
 			setMode(readMode());
+			setDark(resolvedDark(readMode()));
 			setSkin(readSkin());
 			setColor(colorFor(readSkin()));
 			setHapticsOn(hapticsEnabled());
@@ -230,8 +248,16 @@ export default function SettingsDock() {
 			setSystemReduce(systemReducesMotion());
 		};
 
+		// Never open by itself on a phone: the sheet covers the page.
+		const phoneQuery = matchMedia(PHONE);
+		const schemeQuery = matchMedia("(prefers-color-scheme: dark)");
+		const onPhone = () => {
+			setPhone(phoneQuery.matches);
+			if (phoneQuery.matches) setExpanded(false);
+		};
 		sync();
-		setExpanded(pageScrollTop() < 96);
+		setPhone(phoneQuery.matches);
+		setExpanded(!phoneQuery.matches && pageScrollTop() < 96);
 		setMounted(true);
 
 		const onHaptics = () => setHapticsOn(hapticsEnabled());
@@ -254,7 +280,8 @@ export default function SettingsDock() {
 			}
 		};
 		const onPageLoad = () => {
-			setExpanded(pageScrollTop() < 96);
+			setShowAll(false);
+			setExpanded(!phoneQuery.matches && pageScrollTop() < 96);
 			setVisible(true);
 		};
 
@@ -262,6 +289,8 @@ export default function SettingsDock() {
 		window.addEventListener("storage", onStorage);
 		window.addEventListener("motion-preference-change", sync);
 		motionQuery.addEventListener("change", sync);
+		schemeQuery.addEventListener("change", sync);
+		phoneQuery.addEventListener("change", onPhone);
 		document.addEventListener("astro:page-load", onPageLoad);
 
 		return () => {
@@ -269,6 +298,8 @@ export default function SettingsDock() {
 			window.removeEventListener("storage", onStorage);
 			window.removeEventListener("motion-preference-change", sync);
 			motionQuery.removeEventListener("change", sync);
+			schemeQuery.removeEventListener("change", sync);
+			phoneQuery.removeEventListener("change", onPhone);
 			document.removeEventListener("astro:page-load", onPageLoad);
 		};
 	}, []);
@@ -289,11 +320,31 @@ export default function SettingsDock() {
 			setExpanded(false);
 		};
 
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+			setExpanded(false);
+			requestAnimationFrame(() => openButton.current?.focus());
+		};
+
 		document.addEventListener("pointerdown", closeOnOutsidePress, true);
+		document.addEventListener("keydown", closeOnEscape);
 		return () => {
 			document.removeEventListener("pointerdown", closeOnOutsidePress, true);
+			document.removeEventListener("keydown", closeOnEscape);
 		};
 	}, [expanded]);
+
+	// The page behind the sheet stays put.
+	const sheetOpen = phone && expanded;
+	useEffect(() => {
+		if (!sheetOpen) return;
+		const root = document.documentElement;
+		const before = root.style.overflow;
+		root.style.overflow = "hidden";
+		return () => {
+			root.style.overflow = before;
+		};
+	}, [sheetOpen]);
 
 	useEffect(() => {
 		if (!expanded || pageScrollTop() < 96) return;
@@ -325,6 +376,8 @@ export default function SettingsDock() {
 			document.documentElement.scrollHeight > window.innerHeight + 1;
 
 		const onScroll = (event: Event) => {
+			// Scrolling the picker's own list is not scrolling the page.
+			if (event.target instanceof Element && event.target.closest("[data-settings-dock]")) return;
 			if (event.type === "scroll") {
 				const target = event.target;
 				fromDocument = !(
@@ -348,7 +401,9 @@ export default function SettingsDock() {
 				// Scrolling only ever collapses the dock. It opens again only
 				// when the reader returns to the top of the page itself.
 				if (scrollTop >= 96) setExpanded(false);
-				else if (fromDocument && documentScrolls()) setExpanded(true);
+				else if (fromDocument && documentScrolls() && !matchMedia(PHONE).matches) {
+					setExpanded(true);
+				}
 				setVisible(true);
 			}, 220);
 		};
@@ -384,6 +439,7 @@ export default function SettingsDock() {
 		runViewTransition("theme", event.currentTarget, () => {
 			applyMode(next);
 			setMode(next);
+			setDark(resolvedDark(next));
 		});
 	};
 
@@ -409,14 +465,21 @@ export default function SettingsDock() {
 	};
 
 	const chooseColor = (
-		next: string,
+		next: SkinColor,
 		event: MouseEvent<HTMLButtonElement>,
 	) => {
 		trigger("selection");
-		if (next === color) return;
+		// Mocha has no light half. Picking it in light mode turns the lights off.
+		const flips = next.mode !== undefined && next.mode !== (dark ? "dark" : "light");
+		if (next.id === color && !flips) return;
 		runViewTransition("skin", event.currentTarget, () => {
-			applyColor(skin, next);
-			setColor(next);
+			applyColor(skin, next.id);
+			setColor(next.id);
+			if (flips && next.mode) {
+				applyMode(next.mode);
+				setMode(next.mode);
+				setDark(next.mode === "dark");
+			}
 		});
 	};
 
@@ -438,289 +501,454 @@ export default function SettingsDock() {
 
 	if (!mounted) return null;
 
-	return (
-		<div
-			className="fixed bottom-4 left-4 z-[70] print:hidden sm:bottom-6 sm:left-6"
-			data-settings-dock
-		>
-			<AnimatePresence mode="wait" initial={false}>
-				{visible && expanded && (
-					<motion.div
-						key="expanded"
-						role="group"
-						aria-label="Appearance and haptics"
-						initial={
-							prefersReduced
-								? false
-								: { opacity: 0, y: 14, scale: 0.92 }
-						}
-						animate={{ opacity: 1, y: 0, scale: 1 }}
-						exit={{ opacity: 0, y: 12, scale: 0.6 }}
-						transition={transition}
-						className="w-[min(92vw,22rem)] rounded-[2rem] border border-border/60 bg-card/65 p-2.5 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-white/10 backdrop-blur-2xl"
-					>
-						<div className="flex items-center justify-between px-1.5">
-							<div className="flex items-center gap-1.5">
-								<ThemeMark className="h-3 w-3 text-muted-foreground" />
-								<span className="text-[10px] font-medium tracking-wide text-muted-foreground">
-									Appearance
-								</span>
-							</div>
-							<Button
-								type="button"
-								variant="ghost"
-								size="icon"
-								aria-label="Collapse appearance settings"
-								title="Collapse"
-								data-haptic="manual"
-								onClick={() => {
-									trigger("selection");
-									setExpanded(false);
-								}}
-								className="-mr-1 h-9 w-9 rounded-full text-muted-foreground"
-							>
-								<ChevronDown className="h-3.5 w-3.5" />
-							</Button>
-						</div>
+	const now: Mode = dark ? "dark" : "light";
+	const style = styleOf(skin);
+	const shown = shownColor(style, color, now);
+	const groups = groupsOf(style, shown);
+	const swatches = style.colors.filter((c) => c.group === shown.group);
+	const everyStyle = phone || showAll;
+	// The short row always includes the style that is on.
+	const featured = SKIN_STYLES.slice(0, FEATURED);
+	const tiles = everyStyle
+		? SKIN_STYLES
+		: featured.includes(style)
+			? featured
+			: [...featured.slice(0, FEATURED - 1), style];
 
-						<div
-							role="radiogroup"
-							aria-label="Theme mode"
-							className="mt-2 grid grid-cols-3 gap-1 rounded-[1.25rem] bg-muted/50 p-1"
-						>
-							{MODES.map(({ value, label, icon: Icon }) => {
-								const active = mode === value;
-								return (
-									<Button
-										key={value}
-										type="button"
-										role="radio"
-										aria-checked={active}
-										aria-label={`${label} theme`}
-										title={`${label} theme`}
-										data-haptic="manual"
-										variant={active ? "default" : "ghost"}
-										size="sm"
-										onClick={(event) => chooseMode(value, event)}
-										className={cn(
-											"h-8 gap-1 rounded-[1rem] px-1.5 text-[10px] font-medium sm:h-9 sm:gap-1.5 sm:px-2 sm:text-[11px]",
-											active
-												? "shadow-sm"
-												: "text-muted-foreground hover:bg-background/60",
-										)}
-									>
-										<Icon className="h-3.5 w-3.5" />
-										<span>{label}</span>
-									</Button>
-								);
-							})}
-						</div>
+	const open = () => {
+		trigger("selection");
+		setShowAll(true);
+		setExpanded(true);
+	};
+	const close = () => {
+		trigger("selection");
+		setExpanded(false);
+		requestAnimationFrame(() => openButton.current?.focus({ preventScroll: true }));
+	};
 
-						<div className="mt-2 grid grid-cols-2 gap-2">
-							<div className="col-span-2 rounded-[1.35rem] border border-border/50 bg-background/40 p-2.5">
-								<p
-									id="dock-style-label"
-									className="text-xs font-medium text-muted-foreground"
-								>
-									Style
-								</p>
-								<div
-									role="radiogroup"
-									aria-labelledby="dock-style-label"
-									className="mt-2 grid grid-cols-5 gap-1.5"
-								>
-									{SKIN_STYLES.map((style) => {
-										const active = skin === style.id;
-										// Each tile previews the combo that style would open with.
-										const shown =
-											style.colors.find(
-												(c) => c.id === (active ? color : colorFor(style.id)),
-											) ?? style.colors[0];
-										const ink = "#191713";
-										return (
-											<button
-												key={style.id}
-												type="button"
-												role="radio"
-												aria-checked={active}
-												data-haptic="manual"
-												onClick={(event) => chooseSkin(style.id, event)}
-												className={cn(
-													"group/style flex flex-col items-stretch gap-1.5 rounded-xl p-1 text-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-													active ? "bg-foreground/10" : "hover:bg-foreground/5",
-												)}
-											>
-												<span
-													aria-hidden="true"
-													className="relative block h-11 overflow-hidden rounded-lg ring-1 ring-black/10"
-													style={{ backgroundColor: shown.paper }}
-												>
-													{/* A sample card in the style's own corners, edge and shadow. */}
-													<span
-														className="absolute inset-x-1.5 top-2 bottom-[-6px] block bg-white/90 px-1.5 pt-1.5"
-														style={{
-															borderRadius: style.radius,
-															border:
-																style.edge === "ink"
-																	? `1.5px solid ${ink}`
-																	: style.edge === "hair"
-																		? "1px solid rgb(0 0 0 / 0.14)"
-																		: "none",
-															boxShadow: style.stamp ? `2px 2px 0 ${ink}` : "none",
-														}}
-													>
-														<span
-															className="block h-1.5 w-6"
-															style={{
-																backgroundColor: shown.accent,
-																borderRadius: style.radius > 8 ? 999 : style.radius / 3,
-															}}
-														/>
-														<span
-															className="mt-1 block h-1 w-full rounded-full"
-															style={{ backgroundColor: "rgb(0 0 0 / 0.16)" }}
-														/>
-													</span>
-												</span>
-												<span
-													className={cn(
-														"text-[11px] leading-none",
-														active
-															? "font-semibold text-foreground"
-															: "text-muted-foreground group-hover/style:text-foreground",
-													)}
-												>
-													{style.name}
-												</span>
-											</button>
-										);
-									})}
-								</div>
+	const card =
+		"rounded-[1.35rem] border border-border/60 bg-background/45 max-sm:bg-background/60";
+	const label = "text-[11px] font-medium tracking-wide text-muted-foreground max-sm:text-xs";
 
-								<div className="mt-3 flex items-baseline justify-between gap-3">
-									<p
-										id="dock-color-label"
-										className="text-xs font-medium text-muted-foreground"
-									>
-										Colour
-									</p>
-									<p className="truncate text-xs text-foreground">
-										{styleOf(skin).colors.find((c) => c.id === color)?.name}
-									</p>
-								</div>
-								<div
-									role="radiogroup"
-									aria-labelledby="dock-color-label"
-									className="mt-2 flex flex-wrap items-center gap-2"
-								>
-									{styleOf(skin).colors.map((option) => {
-										const active = color === option.id;
-										return (
-											<button
-												key={option.id}
-												type="button"
-												role="radio"
-												aria-checked={active}
-												aria-label={option.name}
-												title={option.name}
-												data-haptic="manual"
-												onClick={(event) => chooseColor(option.id, event)}
-												className={cn(
-													"h-8 w-8 rounded-full p-0.5 outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring",
-													active &&
-														"ring-2 ring-foreground/70 ring-offset-2 ring-offset-card",
-												)}
-											>
-												{/* Paper on one half, accent on the other: the combo at a glance. */}
-												<span
-													className="block h-full w-full rounded-full ring-1 ring-black/15"
-													style={{
-														background: `linear-gradient(135deg, ${option.paper} 0 50%, ${option.accent} 50% 100%)`,
-													}}
-												/>
-											</button>
-										);
-									})}
-								</div>
-							</div>
-
-							<div className="rounded-[1.35rem] border border-border/50 bg-background/40 p-2.5">
-								<p className="text-[10px] font-medium tracking-wide text-muted-foreground">
-									Haptics
-								</p>
-								<div className="mt-2 flex items-center justify-between gap-2">
-									{hapticsOn ? (
-										<Vibrate className="h-3.5 w-3.5 shrink-0 text-primary" />
-									) : (
-										<VibrateOff className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-									)}
-									<Switch
-										on={hapticsOn}
-										label="Haptic feedback"
-										title={`Haptic feedback ${hapticsOn ? "on" : "off"}`}
-										onToggle={toggleHaptics}
-									/>
-								</div>
-							</div>
-
-							<div className="rounded-[1.35rem] border border-border/50 bg-background/40 p-2.5">
-								<p className="truncate text-[10px] font-medium tracking-wide text-muted-foreground">
-									Reduce motion
-								</p>
-								<div className="mt-2 flex items-center justify-between gap-2">
-									<Turtle
-										className={cn(
-											"h-3.5 w-3.5 shrink-0",
-											reduceOn ? "text-primary" : "text-muted-foreground",
-										)}
-									/>
-									<Switch
-										on={reduceOn}
-										label="Reduce motion"
-										title={
-											systemReduce
-												? "Reduced by your system setting"
-												: `Reduce motion ${reduceOn ? "on" : "off"}`
-										}
-										disabled={systemReduce}
-										onToggle={toggleReduceMotion}
-									/>
-								</div>
-							</div>
-						</div>
-					</motion.div>
-				)}
-
-				{visible && !expanded && (
-					<motion.div
-						key="collapsed"
-						initial={prefersReduced ? false : { opacity: 0, scale: 0.5, y: 8 }}
-						animate={{ opacity: 1, scale: 1, y: 0 }}
-						exit={{ opacity: 0, scale: 0.5 }}
-						transition={transition}
-						className="w-fit"
-					>
+	const controls = (
+		<>
+			<div
+				role="radiogroup"
+				aria-label="Theme mode"
+				className="grid grid-cols-3 gap-1 rounded-[1.25rem] bg-muted/60 p-1"
+			>
+				{MODES.map(({ value, label: name, icon: Icon }) => {
+					const active = mode === value;
+					return (
 						<Button
+							key={value}
 							type="button"
-							aria-label="Open appearance settings"
-							title="Appearance and haptics"
+							role="radio"
+							aria-checked={active}
+							aria-label={`${name} theme`}
+							title={`${name} theme`}
 							data-haptic="manual"
-							variant="ghost"
-							size="icon"
+							variant={active ? "default" : "ghost"}
+							size="sm"
+							onClick={(event) => chooseMode(value, event)}
+							className={cn(
+								"h-9 gap-1.5 rounded-[1rem] px-2 text-[11px] font-medium max-sm:h-11 max-sm:text-sm",
+								active
+									? "shadow-sm"
+									: "text-muted-foreground hover:bg-background/60",
+							)}
+						>
+							<Icon className="h-3.5 w-3.5 max-sm:h-4 max-sm:w-4" />
+							<span>{name}</span>
+						</Button>
+					);
+				})}
+			</div>
+
+			<div className={cn(card, "mt-2 p-2.5 max-sm:mt-3 max-sm:p-3")}>
+				<div className="flex items-center justify-between gap-3">
+					<p id="dock-style-label" className={label}>
+						Style
+					</p>
+					{!phone && (
+						<button
+							type="button"
+							aria-expanded={showAll}
+							data-haptic="manual"
 							onClick={() => {
 								trigger("selection");
-								setExpanded(true);
+								setShowAll((value) => !value);
 							}}
-							className="group h-[52px] w-[52px] rounded-full border border-border/60 bg-card/70 text-foreground shadow-xl ring-1 ring-white/10 backdrop-blur-2xl hover:bg-card/90"
+							className="-my-1 inline-flex h-7 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-foreground outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
 						>
-							<ThemeMark
-								className="h-6 w-6 transition-transform duration-500 ease-out group-hover:rotate-180"
+							{showAll ? "Fewer" : `All ${SKIN_STYLES.length}`}
+							<ChevronDown
+								className={cn("h-3 w-3 transition-transform", showAll && "rotate-180")}
 							/>
-						</Button>
+						</button>
+					)}
+					{phone && (
+						<p className="truncate text-xs font-medium text-foreground">{style.name}</p>
+					)}
+				</div>
+				<div
+					role="radiogroup"
+					aria-labelledby="dock-style-label"
+					className="mt-2 grid grid-cols-5 gap-1 max-sm:grid-cols-4 max-sm:gap-1.5"
+				>
+					{tiles.map((option) => (
+						<StyleTile
+							key={option.id}
+							style={option}
+							// Each tile previews the colour that style would open with.
+							color={shownColor(
+								option,
+								option.id === skin ? color : colorFor(option.id),
+								now,
+							)}
+							mode={now}
+							active={option.id === skin}
+							onPick={(event) => chooseSkin(option.id, event)}
+						/>
+					))}
+				</div>
+			</div>
+
+			<div className={cn(card, "mt-2 p-2.5 max-sm:p-3")}>
+				<div className="flex items-baseline justify-between gap-3">
+					<p id="dock-color-label" className={label}>
+						Colour
+					</p>
+					<p className="truncate text-xs font-medium text-foreground" aria-live="polite">
+						{shown.name}
+					</p>
+				</div>
+				{groups.length > 0 && (
+					<div
+						role="radiogroup"
+						aria-label="Flavour"
+						className="mt-2 grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-muted/60 p-1"
+					>
+						{groups.map((option) => {
+							const active = option.group === shown.group;
+							return (
+								<button
+									key={option.group}
+									type="button"
+									role="radio"
+									aria-checked={active}
+									data-haptic="manual"
+									onClick={(event) => chooseColor(option, event)}
+									className={cn(
+										"h-7 truncate rounded-lg px-1 text-[11px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring max-sm:h-10 max-sm:text-[13px]",
+										active
+											? "bg-card text-foreground shadow-sm ring-1 ring-border"
+											: "text-muted-foreground hover:text-foreground",
+									)}
+								>
+									{option.groupName}
+								</button>
+							);
+						})}
+					</div>
+				)}
+				<div
+					role="radiogroup"
+					aria-labelledby="dock-color-label"
+					className="mt-2 flex flex-wrap items-center gap-2 p-1 max-sm:mt-3"
+				>
+					{swatches.map((option) => {
+						const active = option.id === shown.id;
+						const [paper, , , accent] = option[option.mode ?? now];
+						return (
+							<button
+								key={option.id}
+								type="button"
+								role="radio"
+								aria-checked={active}
+								aria-label={option.name}
+								title={option.name}
+								data-haptic="manual"
+								onClick={(event) => chooseColor(option, event)}
+								className={cn(
+									"size-7 rounded-full outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring max-sm:size-8",
+									active &&
+										"ring-2 ring-foreground/75 ring-offset-2 ring-offset-card",
+								)}
+							>
+								{/* Paper on one half, accent on the other: the colour at a glance. */}
+								<span
+									className="block size-full rounded-full ring-1 ring-foreground/20"
+									style={{
+										background: `linear-gradient(135deg, ${paper} 0 50%, ${accent} 50% 100%)`,
+									}}
+								/>
+							</button>
+						);
+					})}
+				</div>
+			</div>
+
+			<div className="mt-2 grid grid-cols-2 gap-2">
+				<div className={cn(card, "flex items-center justify-between gap-2 py-1.5 pl-3 pr-1.5")}>
+					<p className={cn(label, "flex min-w-0 items-center gap-2")}>
+						{hapticsOn ? (
+							<Vibrate className="h-3.5 w-3.5 shrink-0 text-primary" />
+						) : (
+							<VibrateOff className="h-3.5 w-3.5 shrink-0" />
+						)}
+						<span className="truncate">Haptics</span>
+					</p>
+					<Switch
+						on={hapticsOn}
+						label="Haptic feedback"
+						title={`Haptic feedback ${hapticsOn ? "on" : "off"}`}
+						onToggle={toggleHaptics}
+					/>
+				</div>
+
+				<div className={cn(card, "flex items-center justify-between gap-2 py-1.5 pl-3 pr-1.5")}>
+					<p className={cn(label, "flex min-w-0 items-center gap-2")}>
+						<Turtle className={cn("h-3.5 w-3.5 shrink-0", reduceOn && "text-primary")} />
+						<span className="truncate">Less motion</span>
+					</p>
+					<Switch
+						on={reduceOn}
+						label="Reduce motion"
+						title={
+							systemReduce
+								? "Reduced by your system setting"
+								: `Reduce motion ${reduceOn ? "on" : "off"}`
+						}
+						disabled={systemReduce}
+						onToggle={toggleReduceMotion}
+					/>
+				</div>
+			</div>
+		</>
+	);
+
+	return (
+		<div data-settings-dock className="print:hidden">
+			{/* Phones: a sheet from the bottom edge, over a dimmed page. */}
+			<AnimatePresence initial={false}>
+				{sheetOpen && (
+					<motion.div
+						key="scrim"
+						aria-hidden="true"
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
+						transition={{ duration: prefersReduced ? 0 : 0.2 }}
+						onClick={close}
+						className="fixed inset-0 z-[9998] bg-black/45"
+					/>
+				)}
+				{sheetOpen && (
+					<motion.div
+						key="sheet"
+						role="dialog"
+						aria-modal="true"
+						aria-label="Appearance"
+						initial={prefersReduced ? false : { y: "100%" }}
+						animate={{ y: 0 }}
+						exit={prefersReduced ? { opacity: 0 } : { y: "100%" }}
+						transition={
+							prefersReduced
+								? { duration: 0 }
+								: { type: "spring", stiffness: 420, damping: 42 }
+						}
+						drag="y"
+						dragControls={sheetDrag}
+						dragListener={false}
+						dragConstraints={{ top: 0, bottom: 0 }}
+						dragElastic={{ top: 0, bottom: 0.8 }}
+						onDragEnd={(_, info) => {
+							if (info.offset.y > 90 || info.velocity.y > 500) close();
+						}}
+						className="fixed inset-x-0 bottom-0 z-[9999] flex max-h-[88dvh] flex-col rounded-t-[1.75rem] border-t border-border bg-card text-card-foreground shadow-[0_-18px_50px_-20px_rgba(0,0,0,0.5)]"
+					>
+						{/* Drag the header down to close. */}
+						<div
+							onPointerDown={(event) => sheetDrag.start(event)}
+							className="shrink-0 cursor-grab touch-none px-4 pb-2 pt-2.5 active:cursor-grabbing"
+						>
+							<span
+								aria-hidden="true"
+								className="mx-auto block h-1 w-10 rounded-full bg-muted-foreground/35"
+							/>
+							<div className="mt-1.5 flex items-center justify-between">
+								<span className="flex items-center gap-2 text-base font-semibold">
+									<ThemeMark className="h-4 w-4" />
+									Appearance
+								</span>
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon"
+									aria-label="Close appearance settings"
+									data-haptic="manual"
+									autoFocus
+									onPointerDown={(event) => event.stopPropagation()}
+									onClick={close}
+									className="-mr-2 h-11 w-11 rounded-full text-muted-foreground"
+								>
+									<X className="h-5 w-5" />
+								</Button>
+							</div>
+						</div>
+						<div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
+							{controls}
+						</div>
 					</motion.div>
 				)}
 			</AnimatePresence>
+
+			{/* The button waits, unseen, under the open sheet, so focus can return to it. */}
+			<div className={cn("fixed bottom-4 left-4 z-[70] sm:bottom-6 sm:left-6", sheetOpen && "invisible")}>
+				<AnimatePresence mode="wait" initial={false}>
+					{visible && expanded && !phone && (
+						<motion.div
+							key="expanded"
+							role="group"
+							aria-label="Appearance and haptics"
+							initial={
+								prefersReduced
+									? false
+									: { opacity: 0, y: 14, scale: 0.92 }
+							}
+							animate={{ opacity: 1, y: 0, scale: 1 }}
+							exit={{ opacity: 0, y: 12, scale: 0.6 }}
+							transition={transition}
+							className="max-h-[calc(100dvh-3rem)] w-[24rem] origin-bottom-left overflow-y-auto overscroll-contain rounded-[2rem] border border-border/60 bg-card/80 p-2.5 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.55)] ring-1 ring-white/10 backdrop-blur-2xl"
+						>
+							<div className="mb-1.5 flex items-center justify-between px-1.5">
+								<div className="flex items-center gap-1.5">
+									<ThemeMark className="h-3 w-3 text-muted-foreground" />
+									<span className={label}>Appearance</span>
+								</div>
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon"
+									aria-label="Collapse appearance settings"
+									title="Collapse"
+									data-haptic="manual"
+									onClick={close}
+									className="-mr-1 h-9 w-9 rounded-full text-muted-foreground"
+								>
+									<ChevronDown className="h-3.5 w-3.5" />
+								</Button>
+							</div>
+							{controls}
+						</motion.div>
+					)}
+
+					{visible && (!expanded || phone) && (
+						<motion.div
+							key="collapsed"
+							initial={prefersReduced ? false : { opacity: 0, scale: 0.5, y: 8 }}
+							animate={{ opacity: 1, scale: 1, y: 0 }}
+							exit={{ opacity: 0, scale: 0.5 }}
+							transition={transition}
+							className="w-fit"
+						>
+							<Button
+								ref={openButton}
+								type="button"
+								aria-label="Open appearance settings"
+								aria-expanded={expanded}
+								title="Appearance and haptics"
+								data-haptic="manual"
+								variant="ghost"
+								size="icon"
+								onClick={open}
+								className="group h-[52px] w-[52px] rounded-full border border-border/60 bg-card/70 text-foreground shadow-xl ring-1 ring-white/10 backdrop-blur-2xl hover:bg-card/90"
+							>
+								<ThemeMark className="h-6 w-6 transition-transform duration-500 ease-out group-hover:rotate-180" />
+							</Button>
+						</motion.div>
+					)}
+				</AnimatePresence>
+			</div>
 		</div>
+	);
+}
+
+/** A style as a tiny page: its paper, with a card in its own corners, edge and shadow. */
+function StyleTile({
+	style,
+	color,
+	mode,
+	active,
+	onPick,
+}: {
+	style: SkinStyle;
+	color: SkinColor;
+	mode: Mode;
+	active: boolean;
+	onPick: (event: MouseEvent<HTMLButtonElement>) => void;
+}) {
+	const [paper, card, ink, accent, edge] = color[mode];
+	const soft = `color-mix(in srgb, ${ink} 22%, ${card})`;
+	const edges = {
+		ink: `1.5px solid ${edge}`,
+		line: `1px solid ${edge}`,
+		dash: `1.5px dashed ${soft}`,
+		hair: `1px solid ${soft}`,
+		none: "none",
+	};
+	return (
+		<button
+			type="button"
+			role="radio"
+			aria-checked={active}
+			data-haptic="manual"
+			onClick={onPick}
+			className={cn(
+				"group/style flex min-w-0 flex-col items-stretch gap-1.5 rounded-xl px-0.5 pb-1.5 pt-0.5 text-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+				active ? "bg-foreground/10" : "hover:bg-foreground/5",
+			)}
+		>
+			<span
+				aria-hidden="true"
+				className={cn(
+					"relative block h-11 overflow-hidden rounded-lg ring-1 max-sm:h-13",
+					active ? "ring-2 ring-primary" : "ring-foreground/15",
+				)}
+				style={{ backgroundColor: paper }}
+			>
+				<span
+					className="absolute inset-x-1.5 bottom-[-6px] top-2 block px-1.5 pt-1.5"
+					style={{
+						backgroundColor: card,
+						borderRadius: style.radius,
+						border: edges[style.edge],
+						boxShadow: style.stamp ? `2px 2px 0 ${edge}` : "none",
+					}}
+				>
+					<span
+						className="block h-1.5 w-6"
+						style={{
+							backgroundColor: accent,
+							borderRadius: style.radius > 8 ? 999 : style.radius / 3,
+						}}
+					/>
+					<span className="mt-1 block h-1 w-full rounded-full" style={{ backgroundColor: soft }} />
+					<span className="mt-1 block h-1 w-2/3 rounded-full" style={{ backgroundColor: soft }} />
+				</span>
+			</span>
+			<span
+				className={cn(
+					"truncate text-[10px] leading-tight tracking-tight max-sm:text-[11.5px]",
+					active
+						? "font-semibold text-foreground"
+						: "text-muted-foreground group-hover/style:text-foreground",
+				)}
+			>
+				{style.name}
+			</span>
+		</button>
 	);
 }
 

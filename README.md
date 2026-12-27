@@ -17,9 +17,10 @@ started as a portfolio, then it ate a blog, a docs site, a url shortener, an ana
 
 ## features (a subset, it keeps eating more)
 
-- two whole design skins. **simple** is the original orange dashboard, **studio** is warm paper and teal ink borrowed from [taf.sh](https://taf.sh). studio is the default now, simple is there for nostalgia
-- light and dark for both, because two skins wasn't enough decisions
-- a settings dock that holds the theme, the skin, haptics and a reduce motion switch
+- 13 design styles. **studio** is warm paper and teal ink borrowed from [taf.sh](https://taf.sh) and it's the default. **classic** is the original orange dashboard, kept for nostalgia. then dump, sleeck, material, codetrace, fleet, zed, catppuccin, blueprint, sketch, bubblegum and meow, which has paw prints
+- 88 colours across them, each with a light and a dark half, because 13 styles wasn't enough decisions. catppuccin has all four flavours with eight accents each
+- only the style you're wearing gets downloaded. the palettes live in `scripts/skin-pack/skin-pack.json`, and `bun scripts/generate-pack-skins.mjs` turns them into `src/styles/skins/*.css` and the picker's list
+- a settings dock that holds the theme, the style, the colour, haptics and a reduce motion switch. on a phone it's a bottom sheet you can drag shut
 - any path the site doesn't know gets checked against my shortener at [u.tashif.codes](https://u.tashif.codes). so `tashif.codes/<anything>` might take you somewhere. or a 404. live a little
 - live refresh on the stats, proxied through `/proxy/*` so nobody's ad blocker or cors policy gets a vote
 - posthog analytics through `/ph/*`, same reason

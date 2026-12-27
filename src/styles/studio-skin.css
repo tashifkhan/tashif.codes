@@ -847,50 +847,50 @@ html[data-skin="simple"] .rise-in {
 }
 
 /* ---------------------------------------------------------------------------
- * The lazy skins: dump, sleeck and material. Their palettes live in
+ * The lazy skins: every style but studio and simple. Their palettes live in
  * src/styles/skins/<name>.css and load on demand. These few rules are the
  * plumbing every one of them needs, so they ship with the page.
  * ------------------------------------------------------------------------ */
 
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) {
 	background-color: var(--background);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) body {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) body {
 	background-color: var(--background);
 	color: var(--foreground);
 	font-family: var(--font-sans);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) .font-sans {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) .font-sans {
 	font-family: var(--font-sans);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) :is(.font-mono, code, pre, kbd, samp) {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) :is(.font-mono, code, pre, kbd, samp) {
 	font-family: var(--font-mono);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) :is(h1, h2, h3, h4, h5, h6):not(.font-mono) {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) :is(h1, h2, h3, h4, h5, h6):not(.font-mono) {
 	font-family: var(--font-display);
 	font-weight: var(--skin-heading-weight);
 	letter-spacing: var(--skin-heading-tracking);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) [data-page-shell] {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) [data-page-shell] {
 	background: var(--background);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) [data-page-tint] {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) [data-page-tint] {
 	display: none;
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) [data-page-surface] {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) [data-page-surface] {
 	background: transparent !important;
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) [data-page-header] {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) [data-page-header] {
 	background: color-mix(in oklab, var(--card) 68%, transparent);
 	border-color: var(--border);
 }
 @media (hover: hover) and (pointer: fine) {
-	html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) .dot-cursor {
+	html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) .dot-cursor {
 		display: block;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) .dot-cursor {
+	html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) .dot-cursor {
 		display: none;
 	}
 }
@@ -967,17 +967,17 @@ html[data-color]:is([data-skin="simple"], [data-skin="studio"]) {
 
 /* Cards and panels that pinned a near-black surface by hand take the skin's
    card colour instead, so a lazy skin reaches them too. */
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) :is([data-project-card] article, [class~="dark:bg-[#101119]"]) {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) :is([data-project-card] article, [class~="dark:bg-[#101119]"]) {
 	background-color: var(--card);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) [data-project-card] article:hover {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) [data-project-card] article:hover {
 	border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) :is([data-social-card], #welcome-banner) {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) :is([data-social-card], #welcome-banner) {
 	border-color: var(--border);
 	background: var(--card);
 }
-html:is([data-skin="dump"], [data-skin="sleeck"], [data-skin="material"]) [data-social-icon] {
+html:where([data-skin]):not([data-skin="studio"], [data-skin="simple"]) [data-social-icon] {
 	border: 1px solid color-mix(in oklab, var(--primary) 25%, transparent);
 	background: color-mix(in oklab, var(--primary) 12%, transparent);
 	color: var(--primary);
