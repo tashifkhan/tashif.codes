@@ -12,6 +12,14 @@ import { ClientRouter } from "astro:transitions";
 import dumpSkinUrl from "../styles/skins/dump.css?url";
 import sleeckSkinUrl from "../styles/skins/sleeck.css?url";
 import materialSkinUrl from "../styles/skins/material.css?url";
+import codetraceSkinUrl from "../styles/skins/codetrace.css?url";
+import fleetSkinUrl from "../styles/skins/fleet.css?url";
+import zedSkinUrl from "../styles/skins/zed.css?url";
+import catppuccinSkinUrl from "../styles/skins/catppuccin.css?url";
+import blueprintSkinUrl from "../styles/skins/blueprint.css?url";
+import sketchSkinUrl from "../styles/skins/sketch.css?url";
+import bubblegumSkinUrl from "../styles/skins/bubblegum.css?url";
+import meowSkinUrl from "../styles/skins/meow.css?url";
 import { SKIN_COLOR_IDS } from "../lib/skins";
 import Analytics from "@vercel/analytics/astro";
 import {
@@ -61,6 +69,14 @@ const skinCss = {
 	dump: dumpSkinUrl,
 	sleeck: sleeckSkinUrl,
 	material: materialSkinUrl,
+	codetrace: codetraceSkinUrl,
+	fleet: fleetSkinUrl,
+	zed: zedSkinUrl,
+	catppuccin: catppuccinSkinUrl,
+	blueprint: blueprintSkinUrl,
+	sketch: sketchSkinUrl,
+	bubblegum: bubblegumSkinUrl,
+	meow: meowSkinUrl,
 };
 
 const isDocsReader = /^\/docs\/[^/]+/.test(Astro.url.pathname);
