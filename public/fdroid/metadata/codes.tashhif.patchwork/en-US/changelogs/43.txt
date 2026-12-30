@@ -1,0 +1,5 @@
+Boards sync in the background like tasks, the Android navbar lights up where you touch it, and predictive back previews returning to the main pages.
+
+* Deck and Jira boards start loading at launch and refresh when you return to the app, before you open the Boards tab.
+* A board skeleton shows while the first load runs, and a thin progress bar shows during later refreshes.
+* Android predictive back previews going back to the Tasks home tab from another main tab.
