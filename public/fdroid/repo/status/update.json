@@ -11,7 +11,7 @@
     "--verbose"
   ],
   "disabled": [],
-  "endTimestamp": 1798783465583,
+  "endTimestamp": 1798820767213,
   "failedBuilds": {},
   "jarsigner": "/usr/bin/jarsigner",
   "keytool": "/usr/bin/keytool",
@@ -34,14 +34,14 @@
     "sh.taf.billi"
   ],
   "stages": {
-    "delete_disabled_builds": 1798783419477,
-    "index.make repo": 1798783461496,
-    "prepare_apps repo": 1798783461471,
-    "process_apks": 1798783419478,
-    "read_added_date_from_all_apks": 1798783461471,
-    "remove_apks": 1798783461466,
-    "scan_repo_files": 1798783461466
+    "delete_disabled_builds": 1798820719759,
+    "index.make repo": 1798820762624,
+    "prepare_apps repo": 1798820762599,
+    "process_apks": 1798820719759,
+    "read_added_date_from_all_apks": 1798820762599,
+    "remove_apks": 1798820762594,
+    "scan_repo_files": 1798820762592
   },
-  "startTimestamp": 1798783419000,
+  "startTimestamp": 1798820719000,
   "subcommand": "update"
 }

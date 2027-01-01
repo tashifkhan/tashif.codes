@@ -14,7 +14,7 @@
       }
     },
     "address": "https://tashif.codes/fdroid/repo",
-    "timestamp": 1798783461000,
+    "timestamp": 1798820762000,
     "categories": {
       "Development": {
         "name": {
@@ -5169,7 +5169,7 @@
         ],
         "changelog": "https://github.com/tashifkhan/Billi/releases",
         "issueTracker": "https://github.com/tashifkhan/Billi/issues",
-        "lastUpdated": 1798783454000,
+        "lastUpdated": 1798820755000,
         "license": "AGPL-3.0-or-later",
         "sourceCode": "https://github.com/tashifkhan/Billi",
         "webSite": "https://tashif.codes/projects/billi",
@@ -5334,6 +5334,80 @@
         "preferredSigner": "229f88c55e3af815c4474a1d117c59c8033db83f2f9556b5b32a17347e95b8be"
       },
       "versions": {
+        "5bf8ae76980eae0d58f863e48f265eb6e47f7020ddb7f7c244a0d4bdf3622329": {
+          "added": 1798820755000,
+          "file": {
+            "name": "/sh.taf.billi_32.apk",
+            "sha256": "5bf8ae76980eae0d58f863e48f265eb6e47f7020ddb7f7c244a0d4bdf3622329",
+            "size": 38316481
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.4.0",
+            "versionCode": 32,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "229f88c55e3af815c4474a1d117c59c8033db83f2f9556b5b32a17347e95b8be"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.READ_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_SMS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              },
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.USE_FINGERPRINT"
+              },
+              {
+                "name": "com.google.android.apps.aicore.service.BIND_SERVICE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "sh.taf.billi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
         "77bca572b18a6177c0c222866faa7244473e0e85ec25928637e44344c5caf1c8": {
           "added": 1798783454000,
           "file": {

@@ -1,0 +1,5 @@
+* Payment notifications now show what you spent: the amount, shop, category and account, with the merchant's icon.
+* Balances stay out of alerts when "Hide balances by default" is on or your lock screen hides sensitive content.
+* Change a payment without opening Billi.
+* Simple replies are read on the phone with no AI.
+* If Gemini Nano is your only model, Android won't run it in the background, so the alert offers Finish in Billi instead.
