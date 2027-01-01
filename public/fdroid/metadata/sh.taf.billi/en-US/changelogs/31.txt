@@ -1,0 +1,5 @@
+* Export one account as a PDF or CSV statement.
+* PDF statements on Android include the account summary and its transactions for the chosen period.
+* Export under More still saves every account.
+* Adds Refah Bank.
+* Axis: reads "Debit INR ..." and "Credit INR ..." alerts, gets the merchant and reference from INB, UPI and NEFT messages, and saves card surplus payouts to your savings account as transfers instead of income.
